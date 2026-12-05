@@ -14,12 +14,18 @@ on:
       - 'generate.php' # To regenerate extensions.json with the latest approach
       - 'phpstan-third-party.neon' # To count the PHPStan errors of extensions with the latest rules
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: generate-extension-list
+  cancel-in-progress: false # Queue the runs, so that a push of extensions.json is never interrupted
 
 jobs:
   build:
+    name: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # For pushing the updated extensions.json
     env:
       FILE: extensions.json
     defaults:
@@ -28,12 +34,12 @@ jobs:
 
     steps:
       - name: Checkout source code # zizmor: ignore[artipacked] Credentials are needed later
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: Extensions
 
       - name: Checkout FreshRSS source code # Needed by PHPStan
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: FreshRSS/FreshRSS
           path: FreshRSS
@@ -41,7 +47,7 @@ jobs:
 
       - name: Use Composer cache
         id: composer-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: Extensions/vendor
           key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
@@ -53,7 +59,7 @@ jobs:
         if: steps.composer-cache.outputs.cache-hit != 'true'
 
       - name: Use PHPStan result cache # https://phpstan.org/user-guide/result-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/phpstan
           key: ${{ runner.os }}-phpstan-third-party
