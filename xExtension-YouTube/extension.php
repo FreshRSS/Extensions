@@ -308,6 +308,13 @@ final class YouTubeExtension extends Minz_Extension
 			return 'https://www.youtube.com/feeds/videos.xml?user=' . $matches[1];
 		}
 
+		// Unlike channel pages, playlist pages do not advertise their feed, so FreshRSS cannot discover it
+		// The URL is HTML-encoded by FreshRSS, e.g. with `&amp;` between the query parameters
+		$decodedUrl = htmlspecialchars_decode($url, ENT_QUOTES);
+		if (preg_match('#^https?://(?:www\.|m\.)?youtube\.com/playlist\?(?:[^\#]*&)?list=([0-9a-zA-Z_-]+)(?:[&\#]|$)#', $decodedUrl, $matches) === 1) {
+			return 'https://www.youtube.com/feeds/videos.xml?playlist_id=' . $matches[1];
+		}
+
 		return $url;
 	}
 
