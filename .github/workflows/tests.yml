@@ -9,9 +9,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
 
   tests:
+    name: tests
     # https://github.com/actions/virtual-environments
     runs-on: ubuntu-24.04
     defaults:
@@ -20,7 +25,7 @@ jobs:
 
     steps:
     - name: Git checkout source code
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         path: Extensions
         persist-credentials: false
@@ -35,7 +40,7 @@ jobs:
 
     - name: Use Composer cache
       id: composer-cache
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: Extensions/vendor
         key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
@@ -56,7 +61,7 @@ jobs:
       run: composer run-script test-youtube
 
     - name: Git checkout FreshRSS source code
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: FreshRSS/FreshRSS
         path: FreshRSS
@@ -68,7 +73,7 @@ jobs:
     # NPM tests
 
     - name: Uses Node.js
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         # https://nodejs.org/en/about/releases/
         node-version: '22'
@@ -93,7 +98,7 @@ jobs:
 
     - name: Use shell cache
       id: shell-cache
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: Extensions/bin
         key: ${{ runner.os }}-typos@v1.16.21
