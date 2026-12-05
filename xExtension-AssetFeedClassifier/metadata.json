@@ -1,0 +1,9 @@
+{
+	"name": "AssetFeed Classifier",
+	"author": "AssetFeed",
+	"description": "Tag incoming finance articles with direction (long, short, neutral) and flag promotional content, using the AssetFeed classifier API",
+	"version": "0.1.0",
+	"entrypoint": "AssetFeedClassifier",
+	"type": "user",
+	"compatibility": "1.28.2"
+}
