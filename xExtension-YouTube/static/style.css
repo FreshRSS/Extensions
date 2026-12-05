@@ -28,7 +28,8 @@
 
 .yt-player-preview::after {
 	margin: auto;
-	background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="%23000" fill-opacity=".8"/><path d="M27 14v20l18-10z" fill="%23fff"/></svg>') center / contain no-repeat;
+	/* Relative to ext.php, which serves this stylesheet */
+	background: url('ext.php?f=xExtension-YouTube/static/play.svg') center / contain no-repeat;
 	width: 68px;
 	height: 48px;
 	position: absolute;
