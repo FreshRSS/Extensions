@@ -58,6 +58,24 @@ declare(strict_types=1);
 			</label>
 		</div>
 
+		<?php
+		$referrerAllowlist = YouTubeExtension::getReferrerAllowlist();
+		if ($referrerAllowlist !== null) {
+			$playerHost = $this->getPlayerHost();
+		?>
+		<div class="group-controls">
+			<label class="checkbox" for="yt_referrer_prompt">
+				<input type="checkbox" id="yt_referrer_prompt" name="yt_referrer_prompt" <?= $this->isReferrerPrompt() ? 'checked="checked"' : '' ?> />
+				<?= _t('ext.yt_videos.referrer_prompt_setting') ?>
+			</label>
+			<p class="help"><?= _i('help') ?>
+				<?= in_array($playerHost, $referrerAllowlist, true) ?
+					_t('ext.yt_videos.referrer_allowed', $playerHost) : _t('ext.yt_videos.referrer_not_allowed', $playerHost) ?>
+				<a href="<?= _url('configure', 'privacy') ?>"><?= _t('ext.yt_videos.privacy_settings') ?></a>
+			</p>
+		</div>
+		<?php } ?>
+
 		<div class="group-controls">
 			<button id="yt_action_btn" name="yt_action_btn" value="iconFetchFinish" type="submit" class="btn" disabled="disabled" title="<?= _t('gen.js.should_be_activated') ?>"><?= _t('ext.yt_videos.fetch_channel_icons') ?></button>
 			<button id="yt_action_btn" name="yt_action_btn" value="resetIcons" type="submit" class="btn" disabled="disabled"><?= _t('ext.yt_videos.reset_channel_icons') ?></button>

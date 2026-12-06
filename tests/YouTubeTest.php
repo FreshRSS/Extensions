@@ -10,7 +10,29 @@ class YouTubeTestMinzExtension {
 	}
 }
 
+/** Like FreshRSS_ViewMode (FreshRSS 1.27.0+) */
+final class YouTubeTestViewMode {
+	private string $action;
+
+	public function __construct(string $id, private string $name, private string $controller = 'index', string $action = '') {
+		$this->action = $action !== '' ? $action : $id;
+	}
+
+	public function name(): string {
+		return $this->name;
+	}
+
+	public function controller(): string {
+		return $this->controller;
+	}
+
+	public function action(): string {
+		return $this->action;
+	}
+}
+
 class_alias(YouTubeTestMinzExtension::class, 'Minz_Extension');
+class_alias(YouTubeTestViewMode::class, 'FreshRSS_ViewMode');
 
 require_once __DIR__ . '/../xExtension-YouTube/extension.php';
 
@@ -31,6 +53,8 @@ final class YouTubeTest {
 			$this->testUnconvertedUrls();
 			$this->testVideoLinks();
 			$this->testEmbedUrls();
+			$this->testPlayerSandbox();
+			$this->testViewModes();
 		} finally {
 			restore_error_handler();
 		}
@@ -130,6 +154,30 @@ final class YouTubeTest {
 		$this->assertSame('https://www.youtube.com/embed/x-IFZHHKrW8',
 			YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v=x-IFZHHKrW8?feature=share'), 'Converted Shorts URLs must keep only the video ID');
 		$this->assertSame(null, YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v='), 'Watch URLs without video ID must give no player');
+	}
+
+	private function testPlayerSandbox(): void {
+		$youTube = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+		$this->assertSame($youTube, YouTubeExtension::getPlayerSandbox('www.youtube.com'), 'The tabs opened by the YouTube player must not be sandboxed');
+		$this->assertSame($youTube, YouTubeExtension::getPlayerSandbox('www.youtube-nocookie.com'),
+			'The tabs opened by the cookie-free player must not be sandboxed');
+		$this->assertSame('allow-scripts allow-same-origin allow-popups', YouTubeExtension::getPlayerSandbox('framatube.org'),
+			'The tabs opened by a PeerTube player, whose host comes from the feed, must stay sandboxed');
+	}
+
+	private function testViewModes(): void {
+		// The default view modes of FreshRSS, and one added by an extension with its own controller
+		$viewModes = [
+			new FreshRSS_ViewMode('normal', 'Normal view'),
+			new FreshRSS_ViewMode('reader', 'Reading view'),
+			new FreshRSS_ViewMode('global', 'Global view'),
+			new FreshRSS_ViewMode('cards', 'Cards', controller: 'cards', action: 'show'),
+		];
+		$this->assertSame(true, YouTubeExtension::isViewMode($viewModes, 'index', 'normal'), 'The normal view must be a view mode');
+		$this->assertSame(true, YouTubeExtension::isViewMode($viewModes, 'cards', 'show'), 'A view mode added by an extension must be a view mode');
+		$this->assertSame(false, YouTubeExtension::isViewMode($viewModes, 'index', 'rss'), 'The RSS output must not be a view mode');
+		$this->assertSame(false, YouTubeExtension::isViewMode($viewModes, 'importExport', 'export'), 'The export must not be a view mode');
+		$this->assertSame(false, YouTubeExtension::isViewMode($viewModes, 'cards', 'normal'), 'The controller and the action of a view mode must both match');
 	}
 
 	private function assertSame(mixed $expected, mixed $actual, string $message): void {

@@ -56,3 +56,36 @@ iframe.youtube-plugin-video {
 .yt-player-preview:focus-visible::after {
 	opacity: 1;
 }
+
+.yt-player-preview[hidden],
+.yt-referrer-prompt[hidden] {
+	display: none;
+}
+
+.yt-referrer-prompt {
+	padding: 0.75rem 1rem;
+	background: rgb(128 128 128 / 10%);
+	max-width: 100%;
+	border: 1px solid rgb(128 128 128 / 50%);
+	border-radius: 0.5rem;
+	box-sizing: border-box;
+}
+
+.yt-referrer-prompt > p {
+	margin: 0 0 0.75rem;
+}
+
+.yt-referrer-prompt > p:last-child {
+	margin-bottom: 0;
+}
+
+/* The buttons need JavaScript, without which the link to the video remains */
+.yt-referrer-prompt-buttons {
+	display: none;
+}
+
+.yt-js .yt-referrer-prompt-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
