@@ -2,3 +2,43 @@
 	width: 100%;
 	aspect-ratio: 16 / 9;
 }
+
+.yt-player-preview {
+	display: block;
+	max-width: 100%;
+	width: fit-content;
+	position: relative;
+}
+
+.yt-player-preview > img {
+	display: block;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.yt-player-preview.yt-player-autosize {
+	width: 100%;
+}
+
+.yt-player-preview.yt-player-autosize > img {
+	width: 100%;
+	height: 100%;
+}
+
+.yt-player-preview::after {
+	margin: auto;
+	/* Relative to ext.php, which serves this stylesheet */
+	background: url('ext.php?f=xExtension-YouTube/static/play.svg') center / contain no-repeat;
+	width: 68px;
+	height: 48px;
+	position: absolute;
+	inset: 0;
+	content: '';
+	opacity: 0.8;
+}
+
+.yt-player-preview:hover::after,
+.yt-player-preview:focus-visible::after {
+	opacity: 1;
+}
