@@ -293,16 +293,31 @@ final class GridViewExtension extends Minz_Extension {
 	 * with the URL so getThumbnail() can pick it up in any view.
 	 */
 	public function injectThumbnailMarker(FreshRSS_Entry $entry): FreshRSS_Entry {
+		// Versions up to 1.1.2 saved the Open Graph image URL without HTML-encoding it
+		$attributeThumbnail = $entry->attributeArray('thumbnail');
+		if (is_string($attributeThumbnail['url'] ?? null)) {
+			$attributeThumbnail['url'] = self::encodeUrl($attributeThumbnail['url']);
+			$entry->_attribute('thumbnail', $attributeThumbnail);
+		}
+
 		$thumbnail = $entry->thumbnail(true);
 		if (empty($thumbnail['url'])) {
 			return $entry;
 		}
 
-		$url = htmlspecialchars($thumbnail['url'], ENT_QUOTES, 'UTF-8');
+		$url = self::encodeUrl($thumbnail['url']);
 		$marker = '<span class="gridview-thumbnail-marker" data-thumbnail="' . $url . '" style="display:none"></span>';
 		$entry->_content($marker . $entry->content(false));
 
 		return $entry;
+	}
+
+	/**
+	 * HTML-encode a URL like FreshRSS stores the thumbnails of entries, which it outputs as is in HTML attributes.
+	 * Existing entities are kept, so that an already encoded URL is not changed.
+	 */
+	public static function encodeUrl(string $url): string {
+		return htmlspecialchars($url, ENT_COMPAT, 'UTF-8', double_encode: false);
 	}
 
 	/**
@@ -408,7 +423,7 @@ final class GridViewExtension extends Minz_Extension {
 
 		$ogImage = $this->extractOgImage($link);
 		if ($ogImage !== null) {
-			$entry->_attribute('thumbnail', ['url' => $ogImage]);
+			$entry->_attribute('thumbnail', ['url' => self::encodeUrl($ogImage)]);
 		} else {
 			$entry->_attribute('og_image_checked', true);
 		}
