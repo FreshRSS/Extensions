@@ -11,9 +11,11 @@ document.addEventListener('click', function (ev) {
 	if (!preview) {
 		return;
 	}
-	ev.preventDefault();
-
 	const src = new URL(preview.dataset.ytPlayerSrc, document.baseURI);
+	if (src.protocol !== 'https:') {
+		return;
+	}
+	ev.preventDefault();
 	src.searchParams.set('autoplay', '1');
 
 	const iframe = document.createElement('iframe');
@@ -32,5 +34,9 @@ document.addEventListener('click', function (ev) {
 	}
 	iframe.allow = 'autoplay';	// Start the video, as it has just been clicked
 	iframe.allowFullscreen = true;
+	const hadFocus = document.activeElement === preview;
 	preview.replaceWith(iframe);
+	if (hadFocus) {
+		iframe.focus();	// Keep the keyboard focus where it was, instead of going back to the top of the page
+	}
 });

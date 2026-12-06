@@ -13,8 +13,10 @@
 .yt-player-preview > img {
 	display: block;
 	height: auto;
-	aspect-ratio: 16 / 9;
 	object-fit: cover;
+	/* The ratio of the configured player, from the width and height attributes, rather than the one of the thumbnail (4:3 with black bars) */
+	aspect-ratio: 16 / 9;
+	aspect-ratio: attr(width type(<number>), 16) / attr(height type(<number>), 9);
 }
 
 .yt-player-preview.yt-player-autosize {
@@ -24,6 +26,18 @@
 .yt-player-preview.yt-player-autosize > img {
 	width: 100%;
 	height: 100%;
+}
+
+/* The player takes the box of its preview: no line space below it, and when narrower than configured (FreshRSS limits iframes to 100%), the configured ratio */
+iframe.youtube-plugin-video {
+	display: block;
+}
+
+@supports (aspect-ratio: attr(width type(<number>)) / attr(height type(<number>))) {
+	iframe.youtube-plugin-video:not(.yt-player-autosize) {
+		height: auto;
+		aspect-ratio: attr(width type(<number>)) / attr(height type(<number>));
+	}
 }
 
 .yt-player-preview::after {

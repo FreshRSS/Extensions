@@ -14,5 +14,6 @@ return array(
 		'finished_fetching_icons' => 'Finished fetching icons.',
 		'use_nocookie' => 'Verwende die Cookie-freie Domain www.youtube-nocookie.com',
 		'click_to_play' => 'Den Player erst nach einem Klick auf das Vorschaubild laden',
+		'play' => 'Play: %s', // TODO
 	),
 );

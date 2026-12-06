@@ -507,6 +507,13 @@ final class YouTubeExtension extends Minz_Extension
 	}
 
 	/**
+	 * Escapes a value for an HTML attribute. The values of FreshRSS (URLs, titles) are already HTML-encoded, so they are not encoded twice.
+	 */
+	private static function escape(string $value): string {
+		return htmlspecialchars($value, ENT_COMPAT, 'UTF-8', double_encode: false);
+	}
+
+	/**
 	 * Returns hidden references to the URLs of the thumbnail and enclosures of an entry.
 	 * When displaying an entry, FreshRSS appends the thumbnail and enclosures whose URL is not found in the content,
 	 * which would show them again after the video player that replaces them.
@@ -526,7 +533,7 @@ final class YouTubeExtension extends Minz_Extension
 			if ($url === '') {
 				continue;
 			}
-			$references .= '<p hidden data-xextension-youtube-original-src="' . $url . '"></p>';
+			$references .= '<p hidden data-xextension-youtube-original-src="' . self::escape($url) . '"></p>';
 		}
 		return $references;
 	}
@@ -548,11 +555,12 @@ final class YouTubeExtension extends Minz_Extension
 		$previewAttributes = $this->autoSize
 			? 'class="youtube-plugin-video yt-player-preview yt-player-autosize"'
 			: 'class="youtube-plugin-video yt-player-preview" data-yt-player-width="' . $this->width . '" data-yt-player-height="' . $this->height . '"';
-		$imageAttributes = 'alt="' . htmlspecialchars($entry->title(), ENT_COMPAT, 'UTF-8', double_encode: false) . '"' .
-			($this->autoSize ? '' : ' width="' . $this->width . '"');
+		// The width and height attributes give the ratio of the configured player, so that the page does not move once clicked
+		$imageAttributes = 'alt="' . self::escape(_t('ext.yt_videos.play', $entry->title())) . '"' .
+			($this->autoSize ? '' : ' width="' . $this->width . '" height="' . $this->height . '"');
 
-		return '<a ' . $previewAttributes . ' href="' . $entry->link() . '" data-yt-player-src="' . $url . '">' .
-			'<img src="' . $thumbnail . '" ' . $imageAttributes . ' /></a>';
+		return '<a ' . $previewAttributes . ' href="' . self::escape($entry->link()) . '" data-yt-player-src="' . self::escape($url) . '">' .
+			'<img src="' . self::escape($thumbnail) . '" ' . $imageAttributes . ' /></a>';
 	}
 
 	/**
