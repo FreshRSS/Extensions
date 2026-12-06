@@ -49,7 +49,9 @@ final class YouTubeExtension extends Minz_Extension
 	public function init(): void {
 		Minz_View::appendStyle($this->getFileUrl('style.css'));
 		Minz_View::appendScript($this->getFileUrl('clickToPlay.js'));
-		$this->registerHook('entry_before_display', $this->embedYouTubeVideo(...));
+		// Before the hooks of the default priority, so that e.g. the Image Proxy extension also proxies the thumbnail of the preview,
+		// whatever the order in which the extensions were enabled
+		$this->registerHook('entry_before_display', $this->embedYouTubeVideo(...), -10);
 		$this->registerHook('check_url_before_add', self::convertYoutubeFeedUrl(...));
 		$this->registerHook('custom_favicon_hash', $this->iconHashParams(...));
 		$this->registerHook('custom_favicon_btn_url', $this->iconBtnUrl(...));
