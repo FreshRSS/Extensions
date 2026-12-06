@@ -451,7 +451,7 @@ final class YouTubeExtension extends Minz_Extension
 			$link = $this->convertShortToWatch($link);
 		}
 
-		if (preg_match('#^https?://www\.youtube\.com/watch\?v=|/videos/watch/[0-9a-f-]{36}$#', $link) !== 1) {
+		if (!self::isVideoLink($link)) {
 			return $entry;
 		}
 
@@ -477,15 +477,31 @@ final class YouTubeExtension extends Minz_Extension
 	}
 
 	/**
+	 * Returns whether the link of an entry is a YouTube watch URL (www.youtube.com/watch?v=) or a PeerTube video URL, whose video can be embedded.
+	 */
+	public static function isVideoLink(string $link): bool {
+		return preg_match('#^https?://(?:www\.youtube\.com/watch\?v=|[^?\#]+/videos/watch/[0-9a-f-]{36}$)#', $link) === 1;
+	}
+
+	/**
+	 * Returns the URL of the YouTube player for a YouTube watch URL (www.youtube.com/watch?v=), or null if it has no video ID.
+	 * Only the video ID is kept: the other parameters of the watch URL (e.g. `&t=`) would end up in the path of the player.
+	 */
+	public static function getEmbedUrl(string $link, bool $noCookie = false): ?string {
+		if (preg_match('#^https?://www\.youtube\.com/watch\?v=([0-9A-Za-z_-]+)#', $link, $matches) !== 1) {
+			return null;
+		}
+		return 'https://' . ($noCookie ? 'www.youtube-nocookie.com' : 'www.youtube.com') . '/embed/' . $matches[1];
+	}
+
+	/**
 	 * Returns an HTML <iframe> for a given Youtube watch URL (www.youtube.com/watch?v=)
 	 */
 	public function getHtmlContentForLink(FreshRSS_Entry $entry, string $link): string {
-		$domain = 'www.youtube.com';
-		if ($this->useNoCookie) {
-			$domain = 'www.youtube-nocookie.com';
+		$url = self::getEmbedUrl($link, $this->useNoCookie);
+		if ($url === null) {
+			return $entry->content();
 		}
-		$url = str_replace('//www.youtube.com/watch?v=', '//' . $domain . '/embed/', $link);
-		$url = str_replace('http://', 'https://', $url);
 
 		return $this->getHtml($entry, $url);
 	}

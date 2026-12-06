@@ -29,6 +29,8 @@ final class YouTubeTest {
 			$this->testChannelAndUserUrls();
 			$this->testPlaylistUrls();
 			$this->testUnconvertedUrls();
+			$this->testVideoLinks();
+			$this->testEmbedUrls();
 		} finally {
 			restore_error_handler();
 		}
@@ -96,6 +98,38 @@ final class YouTubeTest {
 		foreach ($unchanged as $url => $message) {
 			$this->assertSame($url, YouTubeExtension::convertYoutubeFeedUrl($url), $message);
 		}
+	}
+
+	private function testVideoLinks(): void {
+		$links = [
+			'https://www.youtube.com/watch?v=Vh4O04Bpovw' => true,
+			'http://www.youtube.com/watch?v=Vh4O04Bpovw' => true,
+			'https://peertube.example/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d' => true,
+			'https://example.org/peertube/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d' => true,
+			'https://www.youtube.com/playlist?list=' . self::PLAYLIST_ID => false,
+			'https://www.youtube.com.example/watch?v=Vh4O04Bpovw' => false,
+			'https://example.org/?url=https://www.youtube.com/watch?v=Vh4O04Bpovw' => false,
+			// SimplePie prefixes the unsafe links, which must not match the PeerTube pattern
+			'unsafe:javascript:alert(1)//x/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d' => false,
+			'https://peertube.example/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d?start=1' => false,
+		];
+		foreach ($links as $link => $expected) {
+			$this->assertSame($expected, YouTubeExtension::isVideoLink($link), 'Video link detection of ' . $link);
+		}
+	}
+
+	private function testEmbedUrls(): void {
+		$this->assertSame('https://www.youtube.com/embed/Vh4O04Bpovw',
+			YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v=Vh4O04Bpovw'), 'Watch URLs must give the player URL');
+		$this->assertSame('https://www.youtube-nocookie.com/embed/Vh4O04Bpovw',
+			YouTubeExtension::getEmbedUrl('http://www.youtube.com/watch?v=Vh4O04Bpovw', noCookie: true), 'The cookie-free domain must be used when enabled');
+		// FreshRSS passes the URLs HTML-encoded
+		$this->assertSame('https://www.youtube.com/embed/Vh4O04Bpovw',
+			YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v=Vh4O04Bpovw&amp;t=30s&amp;list=' . self::PLAYLIST_ID),
+			'The other parameters of the watch URL must not end up in the path of the player');
+		$this->assertSame('https://www.youtube.com/embed/x-IFZHHKrW8',
+			YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v=x-IFZHHKrW8?feature=share'), 'Converted Shorts URLs must keep only the video ID');
+		$this->assertSame(null, YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v='), 'Watch URLs without video ID must give no player');
 	}
 
 	private function assertSame(mixed $expected, mixed $actual, string $message): void {
