@@ -25,5 +25,7 @@ return array(
 		'referrer_allowed' => '%s może zobaczyć adres twojego serwera, którego YouTube potrzebuje do odtwarzania osadzonych filmów:',
 		'referrer_not_allowed' => '%s nie może zobaczyć adresu twojego serwera, którego YouTube potrzebuje do odtwarzania osadzonych filmów:',
 		'privacy_settings' => 'Strony, które mogą zobaczyć twój adres serwera (ustawienia prywatności)',
+		'use_nocookie_help' => 'YouTube nadal musi widzieć adres FreshRSS, aby odtwarzać filmy, więc www.youtube-nocookie.com musi być na liście stron, które mogą go zobaczyć, zamiast www.youtube.com.',
+		'click_to_play_help' => 'Do tego czasu ładowana jest tylko miniatura, z serwera obrazów YouTube i.ytimg.com (chyba że rozszerzenie Image Proxy ładuje ją przez proxy).',
 	),
 );

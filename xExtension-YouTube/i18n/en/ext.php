@@ -25,5 +25,7 @@ return array(
 		'referrer_allowed' => '%s can see the address of your server, which YouTube needs to play embedded videos:',
 		'referrer_not_allowed' => '%s cannot see the address of your server, which YouTube needs to play embedded videos:',
 		'privacy_settings' => 'Sites allowed to see your server address (privacy settings)',
+		'use_nocookie_help' => 'YouTube still needs to see the address of FreshRSS to play videos, so www.youtube-nocookie.com must be in the sites allowed to see it, instead of www.youtube.com.',
+		'click_to_play_help' => 'Until then, only the thumbnail is loaded, from YouTube’s image server i.ytimg.com (unless the Image Proxy extension loads it through a proxy).',
 	),
 );

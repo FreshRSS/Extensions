@@ -49,6 +49,7 @@ declare(strict_types=1);
 				<input type="checkbox" id="yt_nocookie" name="yt_nocookie" <?= $this->isUseNoCookieDomain() ? 'checked="checked"' : '' ?> />
 				<?= _t('ext.yt_videos.use_nocookie') ?>
 			</label>
+			<p class="help"><?= _i('help') ?> <?= _t('ext.yt_videos.use_nocookie_help') ?></p>
 		</div>
 
 		<div class="group-controls">
@@ -56,6 +57,7 @@ declare(strict_types=1);
 				<input type="checkbox" id="yt_click_to_play" name="yt_click_to_play" <?= $this->isClickToPlay() ? 'checked="checked"' : '' ?> />
 				<?= _t('ext.yt_videos.click_to_play') ?>
 			</label>
+			<p class="help"><?= _i('help') ?> <?= _t('ext.yt_videos.click_to_play_help') ?></p>
 		</div>
 
 		<?php
