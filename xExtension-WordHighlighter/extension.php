@@ -68,6 +68,7 @@ final class WordHighlighterExtension extends Minz_Extension
 			$configJson = json_encode($configObj, WordHighlighterExtension::JSON_ENCODE_CONF);
 			file_put_contents(join_path($staticPath, ('config.' . $current_user . '.json')), $configJson . PHP_EOL);
 			file_put_contents(join_path($staticPath, ('config.' . $current_user . '.js')), $this->jsonToJs($configJson) . PHP_EOL);
+			FreshRSS_UserDAO::touch();
 		}
 
 		if (file_exists($configFileJson)) {
