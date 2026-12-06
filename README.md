@@ -48,6 +48,7 @@ Those extensions are in the current official extension repository, with automati
 There are some FreshRSS extensions out there, developed by community members.
 
 > ⚠️ Those extensions are not monitored by the FreshRSS team, so use at your own risk.
+> Report their vulnerabilities to their authors (see the [security policy](SECURITY.md#third-party-extensions)).
 
 > 👍 Developers of popular extensions are invited to promote them to the official repository and continue development and support there.
 
