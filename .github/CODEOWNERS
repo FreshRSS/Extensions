@@ -1,0 +1,40 @@
+# The owners of the extensions and of the tooling, and the regular translators of each language. Two kinds of lines:
+# * GitHub's own lines `<pattern> @login…`, for the owners with write access of a whole extension or of the tooling: GitHub requests them for every change.
+# * `#review <pattern> @login…` and `#mention <pattern> @login…` (comments for GitHub), read by `.github/workflows/codeowners.yml`: the translators,
+#   only notified when a pull request changes a translated text of their language (not for new `// TODO` keys), and the people without write access.
+#   `#review`: people with write access, requested to review; `#mention`: the others, mentioned in a comment.
+#   A pattern is a path from the root of the repository, ending with `/` for a directory, `*` allowed. The last matching `#` line wins (with the lines of the same pattern).
+# Both kinds are matched apart, so the owner of an extension (GitHub's line) is also requested for its translations, even for new `// TODO` keys.
+# To volunteer, or to be removed, open a pull request changing this file.
+
+# Tooling of the repository: the maintainers who merge the pull requests here (not all of them: a review is requested from every owner listed).
+/.github/ @Alkarex @Frenzie @Inverle
+/generate.php @Alkarex @Frenzie @Inverle
+/repositories.json @Alkarex @Frenzie @Inverle
+
+# Extensions: their authors (`metadata.json`) and regular contributors (at least 3 pull requests changing the extension), active in the past 2 years
+# (always for the authors who are maintainers). With write access: GitHub's lines; the others: `#mention` lines.
+/xExtension-Captcha/ @Inverle
+#mention /xExtension-GridView/ @mstroe
+/xExtension-ImageProxy/ @Frenzie
+#mention /xExtension-ImageProxy/ @NopeCharon
+/xExtension-LlmClassification/ @Alkarex
+/xExtension-QuickCollapse/ @marienfressinaud
+#mention /xExtension-ReadingTime/ @hkcomori
+/xExtension-ShareByEmail/ @marienfressinaud
+#mention /xExtension-ShareByEmail/ @JamBalaya56562
+/xExtension-showFeedID/ @math-GH @Inverle
+/xExtension-StickyFeeds/ @marienfressinaud
+/xExtension-TitleWrap/ @Frenzie
+/xExtension-UnsafeAutologin/ @Inverle
+/xExtension-YouTube/ @Inverle
+#mention /xExtension-YouTube/ @NopeCharon
+
+# Translations, after the extensions so that they win among the `#` lines (English stays with the extension): the regular translators of each language,
+# here or in FreshRSS (at least 3 pull requests changing that language alone, the last one in the past 2 years).
+#review /xExtension-*/i18n/de/ @math-GH
+#review /xExtension-*/i18n/fr/ @Alkarex
+#mention /xExtension-*/i18n/ja/ @hkcomori
+#review /xExtension-*/i18n/nl/ @Frenzie
+#review /xExtension-*/i18n/pl/ @Inverle
+#mention /xExtension-*/i18n/tr/ @utkutibet @ramazansancar

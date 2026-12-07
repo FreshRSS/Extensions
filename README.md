@@ -29,6 +29,12 @@ Those extensions are in the current official extension repository, with automati
 
 > 🙋 Help welcome to maintain those extensions.
 
+The maintainers and translators of each extension are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS):
+they are requested to review, or mentioned on, the pull requests changing their extension or the translations of their language
+(for a translation, the translators and the maintainers without write access are only notified when a translated text changes,
+not for new `// TODO` keys).
+To volunteer, or to be removed, open a pull request changing that file (see the comments at its top).
+
 * [Colorful List](xExtension-ColorfulList/README.md): Colorful entry title based on RSS source
 * [Form Captcha](xExtension-Captcha/README.md): Protect register/login forms with captcha
 * [Image Proxy](xExtension-ImageProxy/README.md): Proxy to avoid insecure content warnings or disappearing images
