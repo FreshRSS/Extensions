@@ -217,4 +217,16 @@
 }, {
 	"url": "https://github.com/hipertofu/xExtension-hi-panes",
 	"type": "git"
-}]
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-modes",
+		"type": "git"
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-keys",
+		"type": "git"
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-fulltext",
+		"type": "git"
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-refresh",
+		"type": "git"
+	}]
