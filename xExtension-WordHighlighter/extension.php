@@ -101,7 +101,7 @@ final class WordHighlighterExtension extends Minz_Extension
 		if ($current_user === '') {
 			$current_user = Minz_Session::paramString('currentUser');
 		}
-		if (preg_match('/\A[A-Za-z0-9_.-]+\z/', $current_user) !== 1) {
+		if (!FreshRSS_user_Controller::checkUsername($current_user)) {
 			return [];
 		}
 
