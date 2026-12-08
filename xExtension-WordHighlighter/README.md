@@ -24,12 +24,16 @@ Light theme:
 
 ## Changelog
 
-- 0.0.5 Settings are stored in the user configuration instead of files
+- 0.0.6 Settings are stored in the user configuration instead of files
   written into the extension directory, so the extension works with a
   read-only `extensions/` folder (no more "config file is not writable"
-  error) and no JavaScript file is generated at runtime. Existing
-  `static/config.<user>.json` settings are picked up automatically until
-  saved once. Settings reach the script through `js_vars`.
+  error) and no JavaScript file is generated at runtime.
+  Security: the `static/config.<user>.js` files of previous versions could
+  be read by anyone without login. When each user next opens FreshRSS,
+  their settings are copied into the user configuration and
+  `static/config.<user>.json` and `static/config.<user>.js` are deleted
+  (if they cannot be deleted, a warning naming them is logged: delete them
+  by hand). Settings reach the script through `js_vars`.
   Fixed highlighting intermittently not starting: the script is loaded
   `async` and could run before `#stream` was parsed; it now waits for
   `DOMContentLoaded`. The word list textarea is now escaped.
