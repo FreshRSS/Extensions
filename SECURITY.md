@@ -8,7 +8,7 @@ This policy covers:
 * the extension list: [`generate.php`](generate.php), [`repositories.json`](repositories.json), and the [`extensions.json`](extensions.json) that it generates, which FreshRSS shows on its extensions page;
 * the CI workflows of this repository.
 
-FreshRSS itself, including its core extensions (*Custom CSS*, *Custom JS*) and the extension API (`Minz_Extension`, `p/ext.php`, hooks), is covered by the [security policy of FreshRSS](https://github.com/FreshRSS/FreshRSS/blob/edge/SECURITY.md).
+FreshRSS itself, including its core extensions (*User CSS*, *User JS*) and the extension API (`Minz_Extension`, `p/ext.php`, hooks), is covered by the [security policy of FreshRSS](https://github.com/FreshRSS/FreshRSS/blob/edge/SECURITY.md).
 
 ### Third-party extensions
 
