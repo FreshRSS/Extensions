@@ -9,7 +9,5 @@ return array(
 		'enable_logs' => 'Enable logs',
 		'case_sensitive' => 'Case sensitive',
 		'separate_word_search' => 'Separate word search',
-		'test_highlighting_word' => 'highlight',
-		'permission_problem' => 'Your config file is not writable, please change the file permissions for %s',
 	),
 );
