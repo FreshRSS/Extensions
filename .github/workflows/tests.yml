@@ -54,6 +54,9 @@ jobs:
     - name: PHP_CodeSniffer
       run: composer run-script phpcs
 
+    - name: GridView regression tests
+      run: composer run-script test-grid-view
+
     - name: ImageProxy regression tests
       run: composer run-script test-image-proxy
 
