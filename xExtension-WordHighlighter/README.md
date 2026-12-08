@@ -40,6 +40,8 @@ Light theme:
   Fixed highlighting intermittently not starting: the script is loaded
   `async` and could run before `#stream` was parsed; it now waits for
   `DOMContentLoaded`. The word list textarea is now escaped.
+  Highlighting now works on every page with articles (it stopped with
+  `?c=index` in the URL), and in the panel of the global view.
 - 0.0.3 Turkish language support added.
 - 0.0.2 use `json` for storing configuration, add more configuration options
   (enable_in_article, enable_logs, case_sensitive, separate_word_search)
