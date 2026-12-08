@@ -32,8 +32,9 @@ Light theme:
   be read by anyone without login. After the update, the first page opened
   by any logged-in user copies the settings of all users into their user
   configuration, and deletes `static/config.<user>.json` and
-  `static/config.<user>.js` (if they cannot be deleted, a warning naming
-  them is logged in the admin log: delete them by hand).
+  `static/config.<user>.js` (and `static/config-words.<user>.txt` and
+  `static/config-words.<user>.js` of versions before 0.0.2; if they cannot
+  be deleted, a warning naming them is logged: delete them by hand).
   Settings reach the script through `js_vars`.
   Fixed highlighting intermittently not starting: the script is loaded
   `async` and could run before `#stream` was parsed; it now waits for

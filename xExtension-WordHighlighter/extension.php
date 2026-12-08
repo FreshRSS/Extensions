@@ -77,8 +77,8 @@ final class WordHighlighterExtension extends Minz_Extension
 	}
 
 	/**
-	 * Settings from the user configuration, or from the legacy per-user JSON file
-	 * (static/config.<user>.json, written by versions up to 0.0.5) until they are copied or saved once.
+	 * Settings from the user configuration, or from the legacy per-user files
+	 * (`static/config.<user>.json` of 0.0.2 to 0.0.5, `static/config-words.<user>.txt` before) until they are copied or saved once.
 	 * @return array{words:list<string>,enable_in_article:bool,enable_logs:bool,case_sensitive:bool,separate_word_search:bool}
 	 */
 	private function getWordHighlighterConfiguration(): array {
@@ -116,7 +116,8 @@ final class WordHighlighterExtension extends Minz_Extension
 	}
 
 	/**
-	 * Versions up to 0.0.5 saved the settings of each user in `static/config.<user>.json` and `static/config.<user>.js`,
+	 * Versions up to 0.0.5 saved the settings of each user in `static/config.<user>.json` and `static/config.<user>.js`
+	 * (before 0.0.2: `static/config-words.<user>.txt` and `static/config-words.<user>.js`),
 	 * and FreshRSS serves the `.js` files of `static/` to anyone (`p/ext.php`), so anyone knowing a username could read the words.
 	 * Once after the update, at the first page of any logged-in user (FreshRSS has no hook for the update of an extension),
 	 * the settings of every user are copied into that user's configuration if it has no words yet
@@ -172,7 +173,7 @@ final class WordHighlighterExtension extends Minz_Extension
 	private function findLegacyFiles(): array {
 		$legacyFiles = [];
 		foreach (scandir(join_path($this->getPath(), 'static')) ?: [] as $file) {
-			if (preg_match('/^config\.(.+)\.(?:json|js)$/', $file, $matches) === 1) {
+			if (preg_match('/^(?|config\.(.+)\.(?:json|js)|config-words\.(.+)\.(?:txt|js))$/', $file, $matches) === 1) {
 				$legacyFiles[$matches[1]][] = $file;
 			}
 		}
@@ -232,9 +233,16 @@ final class WordHighlighterExtension extends Minz_Extension
 			return null;
 		}
 
-		$configFileJson = join_path($this->getPath(), 'static', 'config.' . $username . '.json');
+		$staticPath = join_path($this->getPath(), 'static');
+		$configFileJson = join_path($staticPath, 'config.' . $username . '.json');
 		if (!is_file($configFileJson) || !is_readable($configFileJson)) {
-			return null;
+			// Before 0.0.2: only the words, one per line, without those of one character; the options were those of the defaults
+			$wordsFile = join_path($staticPath, 'config-words.' . $username . '.txt');
+			$words = is_file($wordsFile) && is_readable($wordsFile) ? file_get_contents($wordsFile) : false;
+			if (!is_string($words)) {
+				return null;
+			}
+			return ['words' => array_filter(preg_split('/\r\n|\n|\r/', $words) ?: [], static fn(string $word): bool => strlen(trim($word)) > 1)];
 		}
 
 		try {
