@@ -1,8 +1,6 @@
 'use strict';
 /* globals context */
 
-/* WordHighlighter v0.0.2 (FreshRSS Extension) */
-
 function wordHighlighter(c /* console */, Mark, context, OPTIONS) {
 	const markConf = (done, counter) => ({
 		caseSensitive: OPTIONS.case_sensitive || false,
