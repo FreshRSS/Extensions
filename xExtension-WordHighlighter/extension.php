@@ -19,7 +19,7 @@ final class WordHighlighterExtension extends Minz_Extension
 	public function init(): void {
 		$this->registerTranslates();
 		$this->registerHook(Minz_HookType::JsVars, $this->jsVars(...));
-		$this->migrateLegacyFiles();
+		$this->migrateLegacyFiles(retry: false);
 
 		// register CSS for WordHighlighter:
 		Minz_View::appendStyle($this->getFileUrl('style.css'));
@@ -53,7 +53,7 @@ final class WordHighlighterExtension extends Minz_Extension
 	#[\Override]
 	public function handleConfigureAction(): void {
 		$this->registerTranslates();
-		$this->migrateLegacyFiles();
+		$this->migrateLegacyFiles(retry: true);
 
 		if (Minz_Request::isPost()) {
 			// setUserConfigurationValue() saves on every call. Edge has no multi-key
@@ -123,13 +123,15 @@ final class WordHighlighterExtension extends Minz_Extension
 	 * the settings of every user are copied into that user's configuration if it has no words yet
 	 * (also for users who have the extension disabled, for when they enable it), then the files are deleted (also those of deleted users).
 	 * Nothing is written for an anonymous reader. Once no file is left, this costs one `scandir()` of `static/` per page.
-	 * Files that are left (e.g. read-only extension folder) are named once in the logs, and remembered in the system configuration
-	 * of the extension, so that they are not tried again until they change or `static/` becomes writable.
+	 * Files that are left (e.g. read-only extension folder, or a user configuration that cannot be saved) are named in the logs,
+	 * and remembered in the system configuration of the extension, so that pages do not try them again until they change:
+	 * only the configuration page of the extension does (e.g. after fixing the permissions).
+	 * @param bool $retry also try the files left at the last try, and name them again in the logs if they are still left
 	 * @throws FreshRSS_Context_Exception
 	 * @throws Minz_ConfigurationNamespaceException
 	 * @throws Minz_PermissionDeniedException
 	 */
-	private function migrateLegacyFiles(): void {
+	private function migrateLegacyFiles(bool $retry): void {
 		if (!FreshRSS_Auth::hasAccess()) {
 			return;
 		}
@@ -138,8 +140,8 @@ final class WordHighlighterExtension extends Minz_Extension
 		sort($fileNames);
 		$filesLeftBefore = $this->getSystemConfigurationArray('legacy_files_left');
 		$staticPath = join_path($this->getPath(), 'static');
-		// Nothing left, or the files left at the last try, while they still cannot be deleted
-		if ($fileNames === ($filesLeftBefore ?? []) && ($fileNames === [] || !is_writable($staticPath))) {
+		// Nothing left, or only the files left at the last try
+		if ($fileNames === ($filesLeftBefore ?? []) && ($fileNames === [] || !$retry)) {
 			return;
 		}
 
@@ -155,13 +157,13 @@ final class WordHighlighterExtension extends Minz_Extension
 
 		$filesLeft = array_merge([], ...array_values($this->findLegacyFiles()));
 		sort($filesLeft);
+		if ($filesLeft !== [] && ($filesLeft !== ($filesLeftBefore ?? []) || $retry)) {
+			$message = 'Word highlighter: the settings of previous versions, which anyone can read, could not be moved: delete these files by hand: ' .
+				implode(', ', array_map(static fn(string $file): string => join_path($staticPath, $file), $filesLeft));
+			Minz_Log::warning($message);	// In the log of the current user, shown in FreshRSS
+			Minz_Log::warning($message, ADMIN_LOG);
+		}
 		if ($filesLeft !== ($filesLeftBefore ?? [])) {
-			if ($filesLeft !== []) {
-				$message = 'Word highlighter: the settings of previous versions, which anyone can read, could not be moved: delete these files by hand: ' .
-					implode(', ', array_map(static fn(string $file): string => join_path($staticPath, $file), $filesLeft));
-				Minz_Log::warning($message);	// In the log of the current user, shown in FreshRSS
-				Minz_Log::warning($message, ADMIN_LOG);
-			}
 			$this->setSystemConfigurationValue('legacy_files_left', $filesLeft === [] ? null : $filesLeft);
 		}
 	}
