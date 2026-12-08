@@ -4,5 +4,6 @@
 	"description": "Embed YouTube feeds inside article content.",
 	"version": "1.6.0",
 	"entrypoint": "YouTube",
-	"type": "user"
+	"type": "user",
+	"compatibility": "1.27.0"
 }
