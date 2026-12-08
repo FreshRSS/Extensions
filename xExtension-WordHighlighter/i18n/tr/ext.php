@@ -9,7 +9,5 @@ return array(
 		'enable_logs' => 'Günlükleri etkinleştir',
 		'case_sensitive' => 'Harfe duyarlı',
 		'separate_word_search' => 'Ayrı kelime araması',
-		'test_highlighting_word' => 'vurgulamak',
-		'permission_problem' => 'Yapılandırma dosyanız yazılabilir değil, lütfen %s için dosya izinlerini değiştirin',
 	),
 );
