@@ -10,6 +10,10 @@ declare(strict_types=1);
 final class YouTubeExtension extends Minz_Extension
 {
 	/**
+	 * Whether videos should be embedded in the article content
+	 */
+	private bool $embedVideos = true;
+	/**
 	 * Whether the video player should use responsive sizing
 	 */
 	private bool $autoSize = false;
@@ -40,13 +44,13 @@ final class YouTubeExtension extends Minz_Extension
 	#[\Override]
 	public function init(): void {
 		Minz_View::appendStyle($this->getFileUrl('style.css'));
-		$this->registerHook('entry_before_display', [$this, 'embedYouTubeVideo']);
-		$this->registerHook('check_url_before_add', [self::class, 'convertYoutubeFeedUrl']);
-		$this->registerHook('custom_favicon_hash', [$this, 'iconHashParams']);
-		$this->registerHook('custom_favicon_btn_url', [$this, 'iconBtnUrl']);
-		$this->registerHook('feed_before_insert', [$this, 'feedBeforeInsert']);
+		$this->registerHook('entry_before_display', $this->embedYouTubeVideo(...));
+		$this->registerHook('check_url_before_add', self::convertYoutubeFeedUrl(...));
+		$this->registerHook('custom_favicon_hash', $this->iconHashParams(...));
+		$this->registerHook('custom_favicon_btn_url', $this->iconBtnUrl(...));
+		$this->registerHook('feed_before_insert', $this->feedBeforeInsert(...));
 		if (Minz_Request::controllerName() === 'extension') {
-			$this->registerHook('js_vars', [self::class, 'jsVars']);
+			$this->registerHook('js_vars', self::jsVars(...));
 			Minz_View::appendScript($this->getFileUrl('fetchIcons.js'));
 		}
 		$this->registerTranslates();
@@ -304,6 +308,13 @@ final class YouTubeExtension extends Minz_Extension
 			return 'https://www.youtube.com/feeds/videos.xml?user=' . $matches[1];
 		}
 
+		// Unlike channel pages, playlist pages do not advertise their feed, so FreshRSS cannot discover it
+		// The URL is HTML-encoded by FreshRSS, e.g. with `&amp;` between the query parameters
+		$decodedUrl = htmlspecialchars_decode($url, ENT_QUOTES);
+		if (preg_match('#^https?://(?:www\.|m\.)?youtube\.com/playlist\?(?:[^\#]*&)?list=([0-9a-zA-Z_-]+)(?:[&\#]|$)#', $decodedUrl, $matches) === 1) {
+			return 'https://www.youtube.com/feeds/videos.xml?playlist_id=' . $matches[1];
+		}
+
 		return $url;
 	}
 
@@ -315,6 +326,11 @@ final class YouTubeExtension extends Minz_Extension
 	public function loadConfigValues(): void {
 		if (!class_exists('FreshRSS_Context', false) || !FreshRSS_Context::hasUserConf()) {
 			return;
+		}
+
+		$embedVideos = FreshRSS_Context::userConf()->attributeBool('yt_embed_videos');
+		if ($embedVideos !== null) {
+			$this->embedVideos = $embedVideos;
 		}
 
 		$autoSize = FreshRSS_Context::userConf()->attributeBool('yt_player_autosize');
@@ -346,6 +362,14 @@ final class YouTubeExtension extends Minz_Extension
 		if ($noCookie !== null) {
 			$this->useNoCookie = $noCookie;
 		}
+	}
+
+	/**
+	 * Returns whether videos are embedded in the article content.
+	 * You have to call loadConfigValues() before this one, otherwise you get the default value.
+	 */
+	public function isEmbedVideos(): bool {
+		return $this->embedVideos;
 	}
 
 	/**
@@ -413,6 +437,10 @@ final class YouTubeExtension extends Minz_Extension
 
 		$this->loadConfigValues();
 
+		if (!$this->embedVideos) {
+			return $entry;
+		}
+
 		if (stripos($entry->content(), '<iframe class="youtube-plugin-video"') !== false) {
 			return $entry;
 		}
@@ -460,6 +488,31 @@ final class YouTubeExtension extends Minz_Extension
 	}
 
 	/**
+	 * Returns hidden references to the URLs of the thumbnail and enclosures of an entry.
+	 * When displaying an entry, FreshRSS appends the thumbnail and enclosures whose URL is not found in the content,
+	 * which would show them again after the video player that replaces them.
+	 */
+	private function getEnclosureReferences(FreshRSS_Entry $entry): string {
+		$urls = [];
+		$thumbnail = $entry->thumbnail(searchEnclosures: false);
+		if ($thumbnail !== null) {
+			$urls[] = $thumbnail['url'];
+		}
+		foreach ($entry->enclosures() as $enclosure) {
+			$urls[] = $enclosure['url'];
+		}
+
+		$references = '';
+		foreach (array_unique($urls) as $url) {
+			if ($url === '') {
+				continue;
+			}
+			$references .= '<p hidden data-xextension-youtube-original-src="' . $url . '"></p>';
+		}
+		return $references;
+	}
+
+	/**
 	 * Returns an HTML <iframe> for a given URL for the configured width and height, with content ignored, appended or formatted.
 	 */
 	public function getHtml(FreshRSS_Entry $entry, string $url): string {
@@ -480,7 +533,7 @@ final class YouTubeExtension extends Minz_Extension
 			$doc->recover = true;
 			$doc->strictErrorChecking = false;
 
-			if ($doc->loadHTML('<?xml encoding="utf-8" ?>' . $entry->content())) {
+			if ($doc->loadHTML('<?xml encoding="utf-8" ?>' . $entry->content(), LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
 				$xpath = new DOMXPath($doc);
 
 				/** @var DOMNodeList<DOMElement> $titles */
@@ -532,7 +585,7 @@ final class YouTubeExtension extends Minz_Extension
 			}
 		}
 
-		return $content;
+		return $content . $this->getEnclosureReferences($entry);
 	}
 
 	/**
@@ -588,6 +641,7 @@ final class YouTubeExtension extends Minz_Extension
 					$this->resetAllIcons();
 					break;
 			}
+			FreshRSS_Context::userConf()->_attribute('yt_embed_videos', Minz_Request::paramBoolean('yt_embed_videos'));
 			FreshRSS_Context::userConf()->_attribute('yt_player_autosize', Minz_Request::paramBoolean('yt_autosize'));
 			FreshRSS_Context::userConf()->_attribute('yt_player_height', Minz_Request::paramInt('yt_height'));
 			FreshRSS_Context::userConf()->_attribute('yt_player_width', Minz_Request::paramInt('yt_width'));

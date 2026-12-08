@@ -7,11 +7,12 @@ To use it, upload the ```xExtension-YouTube``` directory to the FreshRSS `./exte
 ## Features
 
 - Embeds Youtube videos directly in FreshRSS, instead of linking to the Youtube page
-- Simplifies the subscription to channel URLs by automatically detecting the channels feed URL
+- Simplifies the subscription to channel and playlist URLs by automatically detecting their feed URL
 
 You can simply add Youtube video subscriptions by pasting URLs like:
 - `https://www.youtube.com/channel/UCwbjxO5qQTMkSZVueqKwxuw`
 - `https://www.youtube.com/user/AndrewTrials`
+- `https://www.youtube.com/playlist?list=PLbpi6ZahtOH6Blw3RGYpWkSByi_T7Rygb`
 
 ## Screenshots
 
@@ -22,6 +23,21 @@ With activated Youtube extension:
 ![screenshot after](https://github.com/kevinpapst/freshrss-youtube/blob/screenshot-readme/after.png?raw=true "After activating the extension you can enjoy your video directly in the FreshRSS stream")
 
 ## Changelog
+
+1.5.0:
+- Added the conversion of playlist URLs to their feed URL, so that playlists can be subscribed to by pasting their URL
+
+1.4.1:
+- Fixed the original thumbnail, description and enclosures of the feed being appended below the video
+
+1.4.0:
+- Added an option to disable embedding videos, e.g. to only use the channel icons and URL conversion
+
+1.3.2:
+- Fixed PHP warnings about HTML5 tags (such as `<figure>`) when displaying the feed content
+
+1.3.1:
+- Refactored registerHook calls to use first class callable syntax
 
 0.12:
 - Turkish language support added

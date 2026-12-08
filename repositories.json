@@ -143,6 +143,9 @@
 	"url": "https://github.com/bowencool/xExtension-BroadIconFetcher",
 	"type": "git"
 }, {
+	"url": "https://github.com/bowencool/xExtension-RetryAfterAllowlist",
+	"type": "git"
+}, {
 	"url": "https://github.com/cevvalkoala/xExtension-YouTubeDuration",
 	"type": "git"
 }, {
@@ -168,5 +171,35 @@
 	"type": "git"
 }, {
 	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-YouTubeChannels",
+	"type": "git"
+}, {
+	"url": "https://github.com/Minimistro32/freshrss-podcast-player",
+	"type": "git"
+}, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-AlphaXivPapers",
+	"type": "git"
+}, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-GoogleNewsTopStories",
+	"type": "git"
+}, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-HackerNewsPoints",
+	"type": "git"
+}, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-HuggingFacePapers",
+	"type": "git"
+}, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-InstagramProfiles",
+	"type": "git"
+}, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits",
+	"type": "git"
+}, {
+	"url": "https://github.com/cevvalkoala/xExtension-FetchAndSummarize",
+	"type": "git"
+}, {
+	"url": "https://github.com/stdAri/xExtension-DailyDigest",
+	"type": "git"
+}, {
+	"url": "https://github.com/stdAri/xExtension-ExtensionShortcuts",
 	"type": "git"
 }]

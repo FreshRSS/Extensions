@@ -31,7 +31,7 @@ final class ReadingTimeExtension extends Minz_Extension {
 		if (in_array(null, [$speed, $metrics], true)) {
 			FreshRSS_Context::userConf()->save();
 		}
-		$this->registerHook('js_vars', [$this, 'getParams']);
+		$this->registerHook('js_vars', $this->getParams(...));
 		Minz_View::appendScript($this->getFileUrl('readingtime.js'));
 	}
 
@@ -73,6 +73,9 @@ final class ReadingTimeExtension extends Minz_Extension {
 			FreshRSS_Context::userConf()->_attribute('reading_time_metrics', $metrics);
 			FreshRSS_Context::userConf()->save();
 		}
+
+		$this->speed = FreshRSS_Context::userConf()->attributeInt('reading_time_speed') ?? $this->speed;
+		$this->metrics = FreshRSS_Context::userConf()->attributeString('reading_time_metrics') ?? $this->metrics;
 	}
 
 	/** @throws Minz_ConfigurationParamException */

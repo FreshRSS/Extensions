@@ -17,6 +17,8 @@ make test-all
 composer run-script phpstan-third-party
 ```
 
+When `../FreshRSS/` and the Composer dependencies are available, `./generate.php` also adds the number of PHPStan errors of each extension to `extensions.json`, as `phpstan_errors`.
+
 ## Core extensions
 
 *Custom CSS* and *Custom JS* are now a part of [core extensions shipped with FreshRSS](https://github.com/FreshRSS/FreshRSS/tree/edge/lib/core-extensions).
@@ -254,11 +256,13 @@ There are some FreshRSS extensions out there, developed by community members.
 ### By [@bowencool](https://github.com/bowencool)
 
 * [Broad Site Icon Fetcher](https://github.com/bowencool/xExtension-BroadIconFetcher): Fetch feed icons from RSS/Atom channel images, web manifests, metadata, and common HTML favicon declarations.
+* [Retry-After Allowlist](https://github.com/bowencool/xExtension-RetryAfterAllowlist): Bypass shared Retry-After cooldowns for selected feed hosts.
 
 ### By [@cevvalkoala](https://github.com/cevvalkoala)
 
 * [YouTube Duration](https://github.com/cevvalkoala/xExtension-YouTubeDuration): Add YouTube video duration or Shorts markers to new YouTube entry titles using the YouTube Data API, a local cache and configurable system-wide formatting.
 * [Save Audio](https://github.com/cevvalkoala/xExtension-SaveAudio): Add a download audio button to headline bars of the articles which contain an audio. Useful for downloading podcast episodes.
+* [Fetch and Summarize](https://github.com/cevvalkoala/xExtension-FetchAndSummarize): Add a button to headline bars of the articles to fetch the linked article and summarize it. If the article cannot be fetched, the extension summarizes the text in the feed item.
 
 ### By [@barrymieny](https://github.com/barrymieny)
 
@@ -275,6 +279,21 @@ There are some FreshRSS extensions out there, developed by community members.
 
 ### By [@shcheglovnd](https://github.com/shcheglovnd)
 
+* [alphaXiv Papers](https://github.com/shcheglovnd/FreshRSS-xExtension-AlphaXivPapers): Follow the papers on alphaXiv with enough likes (100 within the last 90 days by default), read from alphaXiv’s API; papers arrive when they reach the threshold, often weeks after they were published, and a feed can set its own threshold and period in its address.
+* [Google News Top Stories](https://github.com/shcheglovnd/FreshRSS-xExtension-GoogleNewsTopStories): Follow the top stories of Google News, each one entry however often Google changes its lead article, dated when it enters the top 10 (or another number), with how long it stays there and its best rank.
+* [Hacker News Points](https://github.com/shcheglovnd/FreshRSS-xExtension-HackerNewsPoints): Follow the Hacker News stories that reach a number of points (500 by default), dated when they reach it rather than when they were posted, so that they don’t land below the stories already read; a feed can set its own minimum in its address.
+* [Hugging Face Papers](https://github.com/shcheglovnd/FreshRSS-xExtension-HuggingFacePapers): Follow Hugging Face’s Daily Papers with enough upvotes (50 by default), read from Hugging Face’s API, including the papers that reach the threshold days after their day; a feed can set its own threshold in its address.
+* [Instagram Profiles](https://github.com/shcheglovnd/FreshRSS-xExtension-InstagramProfiles): Follow public Instagram profiles without RSSHub, RSS-Bridge or an Instagram account, by reading each profile’s public embed: the latest posts with every photo of an album, and an alert when a story is up, or the stories themselves with an Instagram session cookie.
+* [Site Rate Limits](https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits): Refresh feeds within the rate limits of their sites, e.g. Reddit’s one request per minute: background refreshes wait for the next allowed request instead of failing with `429 Too Many Requests`, following per-site rules or the sites’ rate-limit headers (system extension).
 * [Telegram Channels](https://github.com/shcheglovnd/FreshRSS-xExtension-TelegramChannels): Follow public Telegram channels directly, without RSSHub or any other proxy, by reading each channel’s public web preview (`t.me/s/…`), including every photo of a post.
 * [X Profiles](https://github.com/shcheglovnd/FreshRSS-xExtension-XProfiles): Follow X (Twitter) profiles directly, without Nitter or an X account, by reading the latest posts from the page x.com shows logged-out visitors.
 * [YouTube Channels](https://github.com/shcheglovnd/FreshRSS-xExtension-YouTubeChannels): Subscribe to YouTube channels with any link to them (`@handle`, channel, video or playlist), without a proxy or an API key; requests to YouTube’s unreliable feed server are retried, with the channel page as a fallback, so new videos keep arriving.
+
+### By [@Minimistro32](https://github.com/Minimistro32)
+
+* [Podcast Player](https://github.com/Minimistro32/freshrss-podcast-player): Moves podcast playback controls to the top of the article for easy access. Also adds skip buttons, playback speed, and saved listening progress with UI support for mobile.
+
+### By [@stdAri](https://github.com/stdAri)
+
+* [Daily Digest](https://github.com/stdAri/xExtension-DailyDigest): Scheduled AI digests of new articles (combined or per category) via any OpenAI-compatible API, with numbered citations deep-linking into FreshRSS.
+* [Extension Shortcuts](https://github.com/stdAri/xExtension-ExtensionShortcuts): Lists every enabled extension that has a configuration page in the settings menu (sidebar and header gear menu), so its settings are one click away.

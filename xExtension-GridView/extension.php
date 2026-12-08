@@ -37,18 +37,18 @@ final class GridViewExtension extends Minz_Extension {
 		}
 
 		// Inject column count and settings as JS variable
-		$this->registerHook('js_vars', [$this, 'injectJsVars']);
+		$this->registerHook('js_vars', $this->injectJsVars(...));
 
 		// Inject thumbnail URL into content so it's available in all view modes
 		// (Reading View doesn't render the .item.thumbnail element)
-		$this->registerHook('entry_before_display', [$this, 'injectThumbnailMarker']);
+		$this->registerHook('entry_before_display', $this->injectThumbnailMarker(...));
 
 		// Fetch OG image for entries that have no thumbnail (user-configurable)
 		if ($this->isOgImageFetchEnabled()) {
-			$this->registerHook('entry_before_insert', [$this, 'fetchOgImage']);
+			$this->registerHook('entry_before_insert', $this->fetchOgImage(...));
 			// Instead of blocking page render to fetch OG images, inject a
 			// marker that the JS picks up and fetches asynchronously.
-			$this->registerHook('entry_before_display', [$this, 'markEntryForOgFetch']);
+			$this->registerHook('entry_before_display', $this->markEntryForOgFetch(...));
 		}
 	}
 
@@ -430,43 +430,30 @@ final class GridViewExtension extends Minz_Extension {
 	/**
 	 * Fetch a URL and extract the og:image meta tag.
 	 *
-	 * @param string $url The article URL to fetch
+	 * @param non-empty-string $url The article URL to fetch
 	 * @return string|null The og:image URL or null if not found
 	 */
 	private function extractOgImage(string $url): ?string {
-		$ctx = stream_context_create([
-			'http' => [
-				'timeout' => 5,
-				'method' => 'GET',
-				'header' => "User-Agent: FreshRSS/GridView\r\n",
-				'follow_location' => 1,
-				'max_redirects' => 3,
-				'ignore_errors' => true,
-			],
-			'ssl' => [
-				'verify_peer' => true,
-				'verify_peer_name' => true,
-			],
-		]);
-
-		// Only fetch the first 50 KB — og:image is in <head>
-		$html = @file_get_contents($url, false, $ctx, 0, 50000);
-		if ($html === false || $html === '') {
+		// Use the FreshRSS HTTP client, as FreshRSS 1.30+ disables the http(s) stream wrappers
+		['body' => $html, 'effective_url' => $effectiveUrl, 'fail' => $fail] = FreshRSS_http_Util::httpGet($url,
+			cachePath: CACHE_PATH . '/' . sha1($url) . '.html', type: 'html', attributes: ['timeout' => 5]);
+		if ($fail || $html === '') {
 			return null;
 		}
+		$pageUrl = $effectiveUrl ?: $url;
 
 		// Try og:image first, then twitter:image (both attribute orderings)
 		if (preg_match('/<meta\s[^>]*property=["\']og:image["\'][^>]*content=["\']([^"\']+)["\']/i', $html, $matches)) {
-			return $this->normalizeImageUrl($matches[1], $url);
+			return $this->normalizeImageUrl($matches[1], $pageUrl);
 		}
 		if (preg_match('/<meta\s[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:image["\']/i', $html, $matches)) {
-			return $this->normalizeImageUrl($matches[1], $url);
+			return $this->normalizeImageUrl($matches[1], $pageUrl);
 		}
 		if (preg_match('/<meta\s[^>]*name=["\']twitter:image["\'][^>]*content=["\']([^"\']+)["\']/i', $html, $matches)) {
-			return $this->normalizeImageUrl($matches[1], $url);
+			return $this->normalizeImageUrl($matches[1], $pageUrl);
 		}
 		if (preg_match('/<meta\s[^>]*content=["\']([^"\']+)["\'][^>]*name=["\']twitter:image["\']/i', $html, $matches)) {
-			return $this->normalizeImageUrl($matches[1], $url);
+			return $this->normalizeImageUrl($matches[1], $pageUrl);
 		}
 
 		return null;
