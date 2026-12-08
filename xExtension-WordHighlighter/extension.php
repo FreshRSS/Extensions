@@ -10,10 +10,15 @@ final class WordHighlighterExtension extends Minz_Extension
 	public bool $case_sensitive = false;
 	public bool $separate_word_search = false;
 
+	/**
+	 * @throws FreshRSS_Context_Exception
+	 * @throws Minz_PermissionDeniedException
+	 */
 	#[\Override]
 	public function init(): void {
 		$this->registerTranslates();
 		$this->registerHook(Minz_HookType::JsVars, $this->jsVars(...));
+		$this->migrateLegacyConfiguration(alwaysWarn: false);
 
 		// register CSS for WordHighlighter:
 		Minz_View::appendStyle($this->getFileUrl('style.css'));
@@ -39,9 +44,14 @@ final class WordHighlighterExtension extends Minz_Extension
 		return $vars;
 	}
 
+	/**
+	 * @throws FreshRSS_Context_Exception
+	 * @throws Minz_PermissionDeniedException
+	 */
 	#[\Override]
 	public function handleConfigureAction(): void {
 		$this->registerTranslates();
+		$this->migrateLegacyConfiguration(alwaysWarn: true);
 
 		if (Minz_Request::isPost()) {
 			// setUserConfigurationValue() saves on every call. Edge has no multi-key
@@ -66,7 +76,7 @@ final class WordHighlighterExtension extends Minz_Extension
 
 	/**
 	 * Settings from the user configuration, or from the legacy per-user JSON file
-	 * (static/config.<user>.json, written by versions up to 0.0.4) until they are saved once.
+	 * (static/config.<user>.json, written by versions up to 0.0.5) until they are copied or saved once.
 	 * @return array{words:list<string>,enable_in_article:bool,enable_logs:bool,case_sensitive:bool,separate_word_search:bool}
 	 */
 	private function getWordHighlighterConfiguration(): array {
@@ -93,20 +103,76 @@ final class WordHighlighterExtension extends Minz_Extension
 	}
 
 	/**
-	 * Legacy per-user file from versions up to 0.0.4. Read-only; never written.
-	 * @return array<mixed>
+	 * Versions up to 0.0.5 saved the settings of each user in `static/config.<user>.json` and `static/config.<user>.js`,
+	 * and FreshRSS serves the `.js` files of `static/` to anyone (`p/ext.php`), so anyone knowing a username could read the words.
+	 * Copy these settings into the user configuration if it has no words yet, then delete both files
+	 * (also a `.js` without its `.json`: it is public, and not used anymore).
+	 * Only for the logged-in user: an anonymous reader must not write the configuration of the default user.
+	 * @param bool $alwaysWarn log a warning if the files cannot be deleted, not only when the settings have just been copied
+	 * @throws FreshRSS_Context_Exception
+	 * @throws Minz_PermissionDeniedException
 	 */
-	private function readLegacyConfiguration(): array {
+	private function migrateLegacyConfiguration(bool $alwaysWarn): void {
+		if (!FreshRSS_Auth::hasAccess()) {
+			return;
+		}
+		$configFileJson = $this->getLegacyFilePath('json');
+		$legacyFiles = array_filter([$configFileJson, $this->getLegacyFilePath('js')], static fn(?string $path): bool => $path !== null && is_file($path));
+		if ($legacyFiles === []) {
+			return;
+		}
+
+		$warn = $alwaysWarn;
+		if ($configFileJson !== null && is_file($configFileJson) && $this->getUserConfigurationArray('words') === null) {
+			if (!is_readable($configFileJson)) {
+				if ($warn) {
+					Minz_Log::warning('Word highlighter: cannot read the settings of a previous version in ' . $configFileJson);
+				}
+				return;
+			}
+			// The settings of the file, as the user configuration has no words yet
+			$configuration = $this->getWordHighlighterConfiguration();
+			// The words last: they tell that the settings have been copied
+			foreach (['enable_in_article', 'enable_logs', 'case_sensitive', 'separate_word_search', 'words'] as $key) {
+				$this->setUserConfigurationValue($key, $configuration[$key]);
+			}
+			// setUserConfigurationValue() does not tell whether saving worked: keep the files if it did not
+			if (!FreshRSS_Context::userConf()->save()) {
+				Minz_Log::warning('Word highlighter: cannot save the settings of ' . $configFileJson . ' in the user configuration');
+				return;
+			}
+			$warn = true;
+		}
+
+		$remainingFiles = array_filter($legacyFiles, static fn(?string $path): bool => $path !== null && !@unlink($path));
+		if ($warn && $remainingFiles !== []) {
+			Minz_Log::warning('Word highlighter: cannot delete the settings of a previous version, which anyone can read: ' .
+				'delete these files by hand: ' . implode(', ', $remainingFiles));
+		}
+	}
+
+	/**
+	 * Path of a file of the current user written by versions up to 0.0.5, or null if the username is invalid.
+	 * @param 'json'|'js' $type
+	 */
+	private function getLegacyFilePath(string $type): ?string {
 		$current_user = Minz_User::name() ?? '';
 		if ($current_user === '') {
 			$current_user = Minz_Session::paramString('currentUser');
 		}
 		if (!FreshRSS_user_Controller::checkUsername($current_user)) {
-			return [];
+			return null;
 		}
+		return join_path($this->getPath(), 'static', 'config.' . $current_user . '.' . $type);
+	}
 
-		$configFileJson = join_path($this->getPath(), 'static', 'config.' . $current_user . '.json');
-		if (!is_file($configFileJson) || !is_readable($configFileJson)) {
+	/**
+	 * Legacy per-user file from versions up to 0.0.5: never written, deleted by migrateLegacyConfiguration().
+	 * @return array<mixed>
+	 */
+	private function readLegacyConfiguration(): array {
+		$configFileJson = $this->getLegacyFilePath('json');
+		if ($configFileJson === null || !is_file($configFileJson) || !is_readable($configFileJson)) {
 			return [];
 		}
 
