@@ -10,7 +10,29 @@ class YouTubeTestMinzExtension {
 	}
 }
 
+/** Like FreshRSS_ViewMode (FreshRSS 1.27.0+) */
+final class YouTubeTestViewMode {
+	private string $action;
+
+	public function __construct(string $id, private string $name, private string $controller = 'index', string $action = '') {
+		$this->action = $action !== '' ? $action : $id;
+	}
+
+	public function name(): string {
+		return $this->name;
+	}
+
+	public function controller(): string {
+		return $this->controller;
+	}
+
+	public function action(): string {
+		return $this->action;
+	}
+}
+
 class_alias(YouTubeTestMinzExtension::class, 'Minz_Extension');
+class_alias(YouTubeTestViewMode::class, 'FreshRSS_ViewMode');
 
 require_once __DIR__ . '/../xExtension-YouTube/extension.php';
 
@@ -29,6 +51,10 @@ final class YouTubeTest {
 			$this->testChannelAndUserUrls();
 			$this->testPlaylistUrls();
 			$this->testUnconvertedUrls();
+			$this->testVideoLinks();
+			$this->testEmbedUrls();
+			$this->testPlayerSandbox();
+			$this->testViewModes();
 		} finally {
 			restore_error_handler();
 		}
@@ -96,6 +122,62 @@ final class YouTubeTest {
 		foreach ($unchanged as $url => $message) {
 			$this->assertSame($url, YouTubeExtension::convertYoutubeFeedUrl($url), $message);
 		}
+	}
+
+	private function testVideoLinks(): void {
+		$links = [
+			'https://www.youtube.com/watch?v=Vh4O04Bpovw' => true,
+			'http://www.youtube.com/watch?v=Vh4O04Bpovw' => true,
+			'https://peertube.example/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d' => true,
+			'https://example.org/peertube/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d' => true,
+			'https://www.youtube.com/playlist?list=' . self::PLAYLIST_ID => false,
+			'https://www.youtube.com.example/watch?v=Vh4O04Bpovw' => false,
+			'https://example.org/?url=https://www.youtube.com/watch?v=Vh4O04Bpovw' => false,
+			// SimplePie prefixes the unsafe links, which must not match the PeerTube pattern
+			'unsafe:javascript:alert(1)//x/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d' => false,
+			'https://peertube.example/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d?start=1' => false,
+		];
+		foreach ($links as $link => $expected) {
+			$this->assertSame($expected, YouTubeExtension::isVideoLink($link), 'Video link detection of ' . $link);
+		}
+	}
+
+	private function testEmbedUrls(): void {
+		$this->assertSame('https://www.youtube.com/embed/Vh4O04Bpovw',
+			YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v=Vh4O04Bpovw'), 'Watch URLs must give the player URL');
+		$this->assertSame('https://www.youtube-nocookie.com/embed/Vh4O04Bpovw',
+			YouTubeExtension::getEmbedUrl('http://www.youtube.com/watch?v=Vh4O04Bpovw', noCookie: true), 'The cookie-free domain must be used when enabled');
+		// FreshRSS passes the URLs HTML-encoded
+		$this->assertSame('https://www.youtube.com/embed/Vh4O04Bpovw',
+			YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v=Vh4O04Bpovw&amp;t=30s&amp;list=' . self::PLAYLIST_ID),
+			'The other parameters of the watch URL must not end up in the path of the player');
+		$this->assertSame('https://www.youtube.com/embed/x-IFZHHKrW8',
+			YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v=x-IFZHHKrW8?feature=share'), 'Converted Shorts URLs must keep only the video ID');
+		$this->assertSame(null, YouTubeExtension::getEmbedUrl('https://www.youtube.com/watch?v='), 'Watch URLs without video ID must give no player');
+	}
+
+	private function testPlayerSandbox(): void {
+		$youTube = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+		$this->assertSame($youTube, YouTubeExtension::getPlayerSandbox('www.youtube.com'), 'The tabs opened by the YouTube player must not be sandboxed');
+		$this->assertSame($youTube, YouTubeExtension::getPlayerSandbox('www.youtube-nocookie.com'),
+			'The tabs opened by the cookie-free player must not be sandboxed');
+		$this->assertSame('allow-scripts allow-same-origin allow-popups', YouTubeExtension::getPlayerSandbox('framatube.org'),
+			'The tabs opened by a PeerTube player, whose host comes from the feed, must stay sandboxed');
+	}
+
+	private function testViewModes(): void {
+		// The default view modes of FreshRSS, and one added by an extension with its own controller
+		$viewModes = [
+			new FreshRSS_ViewMode('normal', 'Normal view'),
+			new FreshRSS_ViewMode('reader', 'Reading view'),
+			new FreshRSS_ViewMode('global', 'Global view'),
+			new FreshRSS_ViewMode('cards', 'Cards', controller: 'cards', action: 'show'),
+		];
+		$this->assertSame(true, YouTubeExtension::isViewMode($viewModes, 'index', 'normal'), 'The normal view must be a view mode');
+		$this->assertSame(true, YouTubeExtension::isViewMode($viewModes, 'cards', 'show'), 'A view mode added by an extension must be a view mode');
+		$this->assertSame(false, YouTubeExtension::isViewMode($viewModes, 'index', 'rss'), 'The RSS output must not be a view mode');
+		$this->assertSame(false, YouTubeExtension::isViewMode($viewModes, 'importExport', 'export'), 'The export must not be a view mode');
+		$this->assertSame(false, YouTubeExtension::isViewMode($viewModes, 'cards', 'normal'), 'The controller and the action of a view mode must both match');
 	}
 
 	private function assertSame(mixed $expected, mixed $actual, string $message): void {

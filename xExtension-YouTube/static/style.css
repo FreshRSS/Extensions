@@ -2,3 +2,90 @@
 	width: 100%;
 	aspect-ratio: 16 / 9;
 }
+
+.yt-player-preview {
+	display: block;
+	max-width: 100%;
+	width: fit-content;
+	position: relative;
+}
+
+.yt-player-preview > img {
+	display: block;
+	height: auto;
+	object-fit: cover;
+	/* The ratio of the configured player, from the width and height attributes, rather than the one of the thumbnail (4:3 with black bars) */
+	aspect-ratio: 16 / 9;
+	aspect-ratio: attr(width type(<number>), 16) / attr(height type(<number>), 9);
+}
+
+.yt-player-preview.yt-player-autosize {
+	width: 100%;
+}
+
+.yt-player-preview.yt-player-autosize > img {
+	width: 100%;
+	height: 100%;
+}
+
+/* The player takes the box of its preview: no line space below it, and when narrower than configured (FreshRSS limits iframes to 100%), the configured ratio */
+iframe.youtube-plugin-video {
+	display: block;
+}
+
+@supports (aspect-ratio: attr(width type(<number>)) / attr(height type(<number>))) {
+	iframe.youtube-plugin-video:not(.yt-player-autosize) {
+		height: auto;
+		aspect-ratio: attr(width type(<number>)) / attr(height type(<number>));
+	}
+}
+
+.yt-player-preview::after {
+	margin: auto;
+	/* Relative to ext.php, which serves this stylesheet */
+	background: url('ext.php?f=xExtension-YouTube/static/play.svg') center / contain no-repeat;
+	width: 68px;
+	height: 48px;
+	position: absolute;
+	inset: 0;
+	content: '';
+	opacity: 0.8;
+}
+
+.yt-player-preview:hover::after,
+.yt-player-preview:focus-visible::after {
+	opacity: 1;
+}
+
+.yt-player-preview[hidden],
+.yt-referrer-prompt[hidden] {
+	display: none;
+}
+
+.yt-referrer-prompt {
+	padding: 0.75rem 1rem;
+	background: rgb(128 128 128 / 10%);
+	max-width: 100%;
+	border: 1px solid rgb(128 128 128 / 50%);
+	border-radius: 0.5rem;
+	box-sizing: border-box;
+}
+
+.yt-referrer-prompt > p {
+	margin: 0 0 0.75rem;
+}
+
+.yt-referrer-prompt > p:last-child {
+	margin-bottom: 0;
+}
+
+/* The buttons need JavaScript, without which the link to the video remains */
+.yt-referrer-prompt-buttons {
+	display: none;
+}
+
+.yt-js .yt-referrer-prompt-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
