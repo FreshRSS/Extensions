@@ -29,11 +29,12 @@ Light theme:
   read-only `extensions/` folder (no more "config file is not writable"
   error) and no JavaScript file is generated at runtime.
   Security: the `static/config.<user>.js` files of previous versions could
-  be read by anyone without login. When each user next opens FreshRSS,
-  their settings are copied into the user configuration and
-  `static/config.<user>.json` and `static/config.<user>.js` are deleted
-  (if they cannot be deleted, a warning naming them is logged: delete them
-  by hand). Settings reach the script through `js_vars`.
+  be read by anyone without login. After the update, the first page opened
+  by any logged-in user copies the settings of all users into their user
+  configuration, and deletes `static/config.<user>.json` and
+  `static/config.<user>.js` (if they cannot be deleted, a warning naming
+  them is logged in the admin log: delete them by hand).
+  Settings reach the script through `js_vars`.
   Fixed highlighting intermittently not starting: the script is loaded
   `async` and could run before `#stream` was parsed; it now waits for
   `DOMContentLoaded`. The word list textarea is now escaped.
