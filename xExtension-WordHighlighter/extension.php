@@ -184,13 +184,18 @@ final class WordHighlighterExtension extends Minz_Extension
 
 	/**
 	 * Copy the settings of the files of previous versions into the configuration of a user, if it has no words yet.
-	 * @return bool false if they could not be saved (the files are then kept)
+	 * @return bool false if they could not be saved, or the configuration of the user cannot be read (the files are then kept)
 	 * @throws FreshRSS_Context_Exception
 	 * @throws Minz_ConfigurationNamespaceException
 	 */
 	private function copyLegacyConfiguration(string $username): bool {
-		if (!FreshRSS_user_Controller::checkUsername($username) || !FreshRSS_user_Controller::userExists($username)) {
+		$userPath = join_path(USERS_PATH, $username);
+		if (!FreshRSS_user_Controller::checkUsername($username) || !is_dir($userPath)) {
 			return true;	// Deleted user: only delete the files
+		}
+		if (!is_readable(join_path($userPath, 'config.php'))) {
+			// E.g. a user created by a CLI command run as root: not a deleted user, and loading would give the default configuration
+			return false;
 		}
 		$legacyConfiguration = $this->readLegacyConfiguration($username);
 		if ($legacyConfiguration === null) {
