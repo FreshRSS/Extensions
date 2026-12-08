@@ -34,7 +34,8 @@ Light theme:
   configuration, and deletes `static/config.<user>.json` and
   `static/config.<user>.js` (and `static/config-words.<user>.txt` and
   `static/config-words.<user>.js` of versions before 0.0.2; if they cannot
-  be deleted, a warning naming them is logged: delete them by hand;
+  be deleted, a warning naming them is logged for the administrators:
+  delete them by hand;
   opening the configuration of the extension tries them again).
   Settings reach the script through `js_vars`.
   Fixed highlighting intermittently not starting: the script is loaded

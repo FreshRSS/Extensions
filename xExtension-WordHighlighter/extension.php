@@ -123,7 +123,7 @@ final class WordHighlighterExtension extends Minz_Extension
 	 * the settings of every user are copied into that user's configuration if it has no words yet
 	 * (also for users who have the extension disabled, for when they enable it), then the files are deleted (also those of deleted users).
 	 * Nothing is written for an anonymous reader. Once no file is left, this costs one `scandir()` of `static/` per page.
-	 * Files that are left (e.g. read-only extension folder, or a user configuration that cannot be saved) are named in the logs,
+	 * Files that are left (e.g. read-only extension folder, or a user configuration that cannot be saved) are named in the logs (of the administrators),
 	 * and remembered in the system configuration of the extension, so that pages do not try them again until they change:
 	 * only the configuration page of the extension does (e.g. after fixing the permissions).
 	 * @param bool $retry also try the files left at the last try, and name them again in the logs if they are still left
@@ -158,10 +158,15 @@ final class WordHighlighterExtension extends Minz_Extension
 		$filesLeft = array_merge([], ...array_values($this->findLegacyFiles()));
 		sort($filesLeft);
 		if ($filesLeft !== [] && ($filesLeft !== ($filesLeftBefore ?? []) || $retry)) {
+			// Relative to the `extensions` folder (no full path of the server in the logs)
+			$folder = basename($this->getPath()) . '/static/';
 			$message = 'Word highlighter: the settings of previous versions, which anyone can read, could not be moved: delete these files by hand: ' .
-				implode(', ', array_map(static fn(string $file): string => join_path($staticPath, $file), $filesLeft));
-			Minz_Log::warning($message);	// In the log of the current user, shown in FreshRSS
+				implode(', ', array_map(static fn(string $file): string => $folder . $file, $filesLeft));
 			Minz_Log::warning($message, ADMIN_LOG);
+			if (FreshRSS_Auth::hasAccess('admin')) {
+				// Also in the log of the current user, shown in FreshRSS; not for other users, as the file names contain usernames
+				Minz_Log::warning($message);
+			}
 		}
 		if ($filesLeft !== ($filesLeftBefore ?? [])) {
 			$this->setSystemConfigurationValue('legacy_files_left', $filesLeft === [] ? null : $filesLeft);
