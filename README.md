@@ -31,8 +31,7 @@ Those extensions are in the current official extension repository, with automati
 
 The maintainers and translators of each extension are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS):
 they are requested to review, or mentioned on, the pull requests changing their extension or the translations of their language
-(for a translation, the translators and the maintainers without write access are only notified when a translated text changes,
-not for new `// TODO` keys).
+(for a translation, the translators are only notified when a translated text changes, not for new `// TODO` keys).
 To volunteer, or to be removed, open a pull request changing that file (see the comments at its top).
 
 * [Colorful List](xExtension-ColorfulList/README.md): Colorful entry title based on RSS source
