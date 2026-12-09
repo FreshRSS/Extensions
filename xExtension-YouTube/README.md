@@ -50,6 +50,10 @@ With activated Youtube extension:
 
 ## Changelog
 
+1.6.1:
+- The icons of the channels are now downloaded through FreshRSS, with its protections (e.g. against requests to internal addresses) and the proxy of the feed
+- Requires FreshRSS 1.29.0 or later (was 1.27.0)
+
 1.6.0:
 - Added an option to only load the player once the video thumbnail is clicked
 - Added a question in the articles to allow the YouTube player to see the address of FreshRSS, which it needs to play videos (“Error 153”).

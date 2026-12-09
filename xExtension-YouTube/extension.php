@@ -158,7 +158,6 @@ final class YouTubeExtension extends Minz_Extension
 	 * @throws Minz_ConfigurationNamespaceException
 	 * @throws Minz_PermissionDeniedException
 	 * @throws FreshRSS_UnsupportedImageFormat_Exception
-	 * @throws FreshRSS_Context_Exception
 	 */
 	public function ajaxFetchIcon(): void {
 		$feedDAO = FreshRSS_Factory::createFeedDao();
@@ -229,7 +228,6 @@ final class YouTubeExtension extends Minz_Extension
 	/**
 	 * @throws Minz_PermissionDeniedException
 	 * @throws FreshRSS_UnsupportedImageFormat_Exception
-	 * @throws FreshRSS_Context_Exception
 	 */
 	public function setIconForFeed(FreshRSS_Feed $feed, bool $setValues = false): FreshRSS_Feed {
 		if (!$this->isYtFeed($feed->website())) {
@@ -257,29 +255,17 @@ final class YouTubeExtension extends Minz_Extension
 		$feed->_attributes($oldAttributes);
 		$this->debugLog('downloading icon for feed “' . $feed->name(true) . '"');
 
-		$url = $feed->website();
-		/** @var array<int, bool|int|string> */
-		$curlOptions = $feed->attributeArray('curl_params') ?? [];
-
-		$ch = curl_init();
-		if ($ch === false || $url === '') {
-			return $feed;
+		// Through FreshRSS, which refuses e.g. internal addresses (also after a redirect), with the cURL options of the feed that are allowed
+		// (e.g. its proxy, cookies and headers), except a POST request, which is for the feed itself
+		$attributes = $feed->attributes();
+		if (is_array($attributes['curl_params'] ?? null)) {
+			unset($attributes['curl_params'][CURLOPT_POST], $attributes['curl_params'][CURLOPT_POSTFIELDS]);
 		}
 
-		curl_setopt_array($ch, [
-			CURLOPT_URL => $url,
-			CURLOPT_USERAGENT => FRESHRSS_USERAGENT,
-			CURLOPT_RETURNTRANSFER => true,
-			CURLOPT_FOLLOWLOCATION => true,
-		]);
-		curl_setopt_array($ch, FreshRSS_Context::systemConf()->curl_options);
-		curl_setopt_array($ch, $curlOptions);
-
-		$html = curl_exec($ch);
-
+		$url = htmlspecialchars_decode($feed->website(), ENT_QUOTES);
+		$html = $url === '' ? null : self::httpGetBody($url, 'html', $attributes);
 		$dom = new DOMDocument();
-
-		if (!is_string($html) || !@$dom->loadHTML($html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
+		if ($html === null || !@$dom->loadHTML($html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING)) {
 			$this->warnLog('Fail while downloading icon for feed “' . $feed->name(true) . '”: failed to load HTML!');
 			return $feed;
 		}
@@ -299,14 +285,13 @@ final class YouTubeExtension extends Minz_Extension
 		}
 
 		$iconUrl = $iconElem->getAttribute('content');
-		if ($iconUrl == '') {
+		if ($iconUrl === '') {
 			$this->warnLog('Fail while downloading icon for feed “' . $feed->name(true) . '”: icon URL is empty!');
 			return $feed;
 		}
 
-		curl_setopt($ch, CURLOPT_URL, $iconUrl);
-		$contents = curl_exec($ch);
-		if (!is_string($contents)) {
+		$contents = self::httpGetBody($iconUrl, 'ico', $attributes);
+		if ($contents === null) {
 			$this->warnLog('Fail while downloading icon for feed “' . $feed->name(true) . '”: empty contents!');
 			return $feed;
 		}
@@ -322,6 +307,19 @@ final class YouTubeExtension extends Minz_Extension
 		}
 
 		return $feed;
+	}
+
+	/**
+	 * @param non-empty-string $url
+	 * @param array<string,mixed> $attributes
+	 * @return string|null The body of a successful response, else null
+	 */
+	private static function httpGetBody(string $url, string $type, array $attributes): ?string {
+		$response = FreshRSS_http_Util::httpGet($url, type: $type, attributes: $attributes);
+		if ($response['fail'] || $response['status'] !== 200 || $response['body'] === '') {
+			return null;
+		}
+		return $response['body'];
 	}
 
 	public static function convertYoutubeFeedUrl(string $url): string {
