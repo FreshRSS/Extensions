@@ -202,4 +202,31 @@
 }, {
 	"url": "https://github.com/stdAri/xExtension-ExtensionShortcuts",
 	"type": "git"
-}]
+}, {
+	"url": "https://github.com/hipertofu/xExtension-hi-core",
+	"type": "git"
+}, {
+	"url": "https://github.com/hipertofu/xExtension-hi-summary",
+	"type": "git"
+}, {
+	"url": "https://github.com/hipertofu/xExtension-hi-translate",
+	"type": "git"
+}, {
+	"url": "https://github.com/hipertofu/xExtension-hi-tags",
+	"type": "git"
+}, {
+	"url": "https://github.com/hipertofu/xExtension-hi-panes",
+	"type": "git"
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-modes",
+		"type": "git"
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-keys",
+		"type": "git"
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-fulltext",
+		"type": "git"
+	}, {
+		"url": "https://github.com/hipertofu/xExtension-hi-refresh",
+		"type": "git"
+	}]
