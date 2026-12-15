@@ -1,0 +1,31 @@
+<?php
+
+return array(
+	'yt_videos' => array(
+		'embed_videos' => 'Insertar los vídeos en los artículos',
+		'autosize' => 'Ajustar automáticamente el tamaño del reproductor',
+		'height' => 'Altura del reproductor',
+		'width' => 'Anchura del reproductor',
+		'show_content' => 'Mostrar el contenido de las fuentes',
+		'download_channel_icons' => 'Usar automáticamente los iconos de los canales',
+		'fetch_channel_icons' => 'Obtener los iconos de todos los canales',
+		'reset_channel_icons' => 'Restablecer los iconos de todos los canales',
+		'fetching_icons' => 'Obteniendo iconos',
+		'finished_fetching_icons' => 'Se terminaron de obtener los iconos.',
+		'use_nocookie' => 'Usar el dominio sin cookies www.youtube-nocookie.com',
+		'click_to_play' => 'Cargar el reproductor solo al hacer clic en la miniatura del vídeo',
+		'play' => 'Reproducir: %s',
+		'watch_on_youtube' => 'Ver en YouTube',
+		'referrer_prompt' => 'YouTube solo reproduce vídeos insertados cuando puede ver la dirección de este FreshRSS. ¿Permitir que %s la vea?',
+		'referrer_prompt_help' => 'Esto lo añade a los «Sitios permitidos para ver la dirección de tu servidor» de la configuración de privacidad. Si no, los vídeos se abren en YouTube.',
+		'referrer_yes' => 'Sí, permitirlo',
+		'referrer_no' => 'No, ver los vídeos en YouTube',
+		'referrer_not_allowed_anonymous' => 'YouTube solo reproduce vídeos insertados cuando puede ver la dirección de este FreshRSS, y aquí no está permitido.',
+		'referrer_prompt_setting' => 'Preguntar en los artículos si se permite que YouTube vea la dirección de FreshRSS cuando no está permitido (si no, los vídeos se abren en YouTube)',
+		'referrer_allowed' => '%s puede ver la dirección de tu servidor, algo que YouTube necesita para reproducir vídeos insertados:',
+		'referrer_not_allowed' => '%s no puede ver la dirección de tu servidor, algo que YouTube necesita para reproducir vídeos insertados:',
+		'privacy_settings' => 'Sitios permitidos para ver la dirección de tu servidor (configuración de privacidad)',
+		'use_nocookie_help' => 'YouTube sigue necesitando ver la dirección de FreshRSS para reproducir los vídeos, así que www.youtube-nocookie.com debe estar entre los sitios permitidos para verla, en lugar de www.youtube.com.',
+		'click_to_play_help' => 'Hasta entonces, solo se carga la miniatura, desde el servidor de imágenes de YouTube i.ytimg.com (salvo que la extensión Image Proxy la cargue a través de un proxy).',
+	),
+);
