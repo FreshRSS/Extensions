@@ -16,6 +16,7 @@ extend-exclude = [
 	"*.rtl.css",
 	"*/i18n/az",
 	"*/i18n/de",
+	"*/i18n/es",
 	"*/i18n/fr",
 	"*/i18n/nl",
 	"*/i18n/pl",
