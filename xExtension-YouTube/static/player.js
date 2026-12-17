@@ -75,6 +75,9 @@ function ytSettlePrompt(prompt, allowed, answered) {
 	}
 }
 
+// Whether “No” was answered on this page
+let ytAnsweredNo = false;
+
 function ytAnswerPrompt(prompt, allow) {
 	const host = prompt.dataset.ytReferrerHost;
 	const preview = ytPreviewOf(prompt);
@@ -98,6 +101,7 @@ function ytAnswerPrompt(prompt, allow) {
 		if (Array.isArray(json.send_referrer_allowlist)) {
 			context.send_referrer_allowlist = json.send_referrer_allowlist;
 		}
+		ytAnsweredNo ||= !allow;
 		// The answer applies to all the articles of the page
 		for (const other of document.querySelectorAll('.yt-referrer-prompt')) {
 			if (!allow || other.dataset.ytReferrerHost === host) {
@@ -109,6 +113,16 @@ function ytAnswerPrompt(prompt, allow) {
 		badAjax(false);
 	});
 }
+
+// Apply an answer to the questions of an article opened afterwards, which were not in the page when it was answered:
+// newer versions of FreshRSS keep the content of collapsed articles in a <template> until they are opened
+document.addEventListener('freshrss:openArticle', function (ev) {
+	for (const prompt of ev.target.querySelectorAll('.yt-referrer-prompt')) {
+		if (ytAnsweredNo || ytReferrerAllowed(prompt.dataset.ytReferrerHost)) {
+			ytSettlePrompt(prompt, !ytAnsweredNo, false);
+		}
+	}
+});
 
 document.addEventListener('click', function (ev) {
 	const button = ev.target.closest('.yt-referrer-prompt button[data-yt-referrer-answer]');

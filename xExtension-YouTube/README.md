@@ -50,6 +50,10 @@ With activated Youtube extension:
 
 ## Changelog
 
+1.6.2:
+- The answer to the question about the address of FreshRSS also applies to the articles opened afterwards,
+  with the versions of FreshRSS that keep the content of collapsed articles in a `<template>`
+
 1.6.1:
 - The icons of the channels are now downloaded through FreshRSS, with its protections (e.g. against requests to internal addresses) and the proxy of the feed
 - Requires FreshRSS 1.29.0 or later (was 1.27.0)
