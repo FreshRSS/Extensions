@@ -760,8 +760,9 @@
 		// include FreshRSS content_header/content_footer with title/author/date)
 		const contentEl = flux.querySelector('.flux_content .text') ||
 			flux.querySelector('.flux_content .content');
-		const summary = contentEl ? extractSummary(contentEl.innerHTML, 150) : '';
-		const fullSummary = contentEl ? extractSummary(contentEl.innerHTML, 0) : '';
+		const contentHTML = contentEl ? getContentHTML(contentEl) : '';
+		const summary = extractSummary(contentHTML, 150);
+		const fullSummary = extractSummary(contentHTML, 0);
 
 		// Get reading time if available
 		const readingTimeEl = flux.querySelector('.reading-time');
@@ -843,7 +844,7 @@
 		if (!thumb) {
 			const contentEl = flux.querySelector('.flux_content .text, .flux_content .content');
 			if (contentEl) {
-				thumb = extractFirstImage(contentEl.innerHTML);
+				thumb = extractFirstImage(getContentHTML(contentEl));
 			}
 		}
 
@@ -854,6 +855,24 @@
 		}
 
 		return thumb;
+	}
+
+	/**
+	 * The HTML inside an element of the content of an article.
+	 * Newer versions of FreshRSS keep the content of a collapsed article in a `<template class="text_template">`
+	 * until it is opened: it is then taken from there, parsed by `article_content_fragment()`.
+	 * @param {HTMLElement} el
+	 * @returns {string}
+	 */
+	function getContentHTML(el) {
+		if (el.querySelector('template.text_template') === null || typeof window.article_content_fragment !== 'function') {
+			return el.innerHTML;
+		}
+		// A copy in the inert document of the templates, where nothing is loaded
+		const copy = document.createElement('template').content.ownerDocument.importNode(el, true);
+		const template = copy.querySelector('template.text_template');
+		template.replaceWith(window.article_content_fragment(template));
+		return copy.innerHTML;
 	}
 
 	/**
