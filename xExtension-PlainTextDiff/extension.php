@@ -9,7 +9,7 @@ final class PlainTextDiffExtension extends Minz_Extension {
 			return;
 		}
 		require_once(__DIR__ . '/TextDiff.php');
-		$this->registerHook('plain_text_diff', $this->diff(...));
+		$this->registerHook(Minz_HookType::PlainTextDiff, $this->diff(...));
 	}
 
 	/**

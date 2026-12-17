@@ -122,9 +122,6 @@
 	"url": "https://codeberg.org/strubbl/xExtension-ShowURL",
 	"type": "git"
 }, {
-	"url": "https://github.com/FreshRSS/Extensions",
-	"type": "git"
-}, {
 	"url": "https://github.com/juherr/xExtension-KillTheNews",
 	"type": "git"
 }, {
