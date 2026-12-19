@@ -38,6 +38,7 @@ Those extensions are in the current official extension repository, with automati
 * [Reading Time](xExtension-ReadingTime/README.md): Add a reading time estimation next to each article
 * [Share By Email](xExtension-ShareByEmail/README.md): Improve the sharing by email system
 * [Show Feed ID](xExtension-showFeedID/README.md): Show the ID of feed and category
+* [Tensorust public feeds](xExtension-Tensorust/README.md): Subscribe to explicitly marked Instagram profiles and LinkedIn job searches
 * [Title-Wrap](xExtension-TitleWrap/README.md): Applies a line-wrap to long article titles instead of truncating them
 * [Unsafe Autologin](xExtension-UnsafeAutologin/README.md): Brings back removed unsafe autologin feature from FreshRSS
 * [Webhook](xExtension-Webhook/README.md): Automatically sends webhook notifications when RSS entries match specified keywords
