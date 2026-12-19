@@ -17,7 +17,7 @@ $cases = [
 	$instagram . '#tensorust' => $feeds . 'instagram-posts?target=nasa&channel=freshrss',
 	$jobs . 'location=New+York&amp;keywords=C%2B%2B#tensorust' => $feeds . 'linkedin-jobs?keywords=C%2B%2B&location=New+York&channel=freshrss',
 ];
-foreach ([
+$unconverted = [
 	$instagram,
 	'https://instagram.com.example.org/nasa/#tensorust',
 	'https://instagram.com/p/shortcode/#tensorust',
@@ -25,7 +25,8 @@ foreach ([
 	$jobs . 'keywords=developer&location=Paris&f_TPR=r86400#tensorust',
 	$jobs . 'keywords=developer&location=Paris&location=Berlin#tensorust',
 	$jobs . 'keywords=developer#tensorust',
-] as $unchanged) {
+];
+foreach ($unconverted as $unchanged) {
 	$cases[$unchanged] = $unchanged;
 }
 foreach ($cases as $input => $expected) {
