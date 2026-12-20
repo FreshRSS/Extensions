@@ -21,6 +21,7 @@ extend-exclude = [
 	"*/i18n/it",
 	"*/i18n/nl",
 	"*/i18n/pl",
+	"*/i18n/tr",
 	"bin/",
 	"node_modules/",
 	"symbolic/",
