@@ -191,6 +191,9 @@
 	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-InstagramProfiles",
 	"type": "git"
 }, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-RedditSubreddits",
+	"type": "git"
+}, {
 	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits",
 	"type": "git"
 }, {
