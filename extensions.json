@@ -715,6 +715,18 @@
             "phpstan_errors": 0
         },
         {
+            "name": "Reddit Subreddits",
+            "author": "shcheglovnd",
+            "description": "Subreddits as feeds again after Reddit switched RSS off: reads subreddit listings with a Reddit session the way Firefox does, laid out like Reddit’s own RSS and with the same post IDs, so old .rss subscriptions carry on.",
+            "version": "0.1.0",
+            "entrypoint": "RedditSubreddits",
+            "type": "user",
+            "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-RedditSubreddits",
+            "method": "git",
+            "directory": ".",
+            "phpstan_errors": 0
+        },
+        {
             "name": "Remove emojis",
             "author": "CNTools | Clemens Neubauer",
             "description": "remove emojis in the title of newly added feed entries",
@@ -968,14 +980,14 @@
         },
         {
             "name": "Title Dedup",
-            "author": "hao.chen",
+            "author": "hao.chen, konkere",
             "description": "Mark target feed entries as read when their title already exists in source feeds.",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "entrypoint": "TitleDedup",
-            "type": "system",
+            "type": "user",
             "url": "https://github.com/chenhaoc/freshrss-dedup-extension",
             "method": "git",
-            "directory": "xExtension-TitleDedup",
+            "directory": ".",
             "phpstan_errors": 0
         },
         {
@@ -1103,7 +1115,7 @@
             "name": "X Profiles",
             "author": "shcheglovnd",
             "description": "Follow X (Twitter) profiles directly — no Nitter or other proxy, no X account. Reads the latest posts from the page X shows logged-out visitors, with photos, videos and quotes.",
-            "version": "0.1.4",
+            "version": "0.1.7",
             "entrypoint": "XProfiles",
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-XProfiles",
