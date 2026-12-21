@@ -300,3 +300,9 @@ There are some FreshRSS extensions out there, developed by community members.
 
 * [Daily Digest](https://github.com/stdAri/xExtension-DailyDigest): Scheduled AI digests of new articles (combined or per category) via any OpenAI-compatible API, with numbered citations deep-linking into FreshRSS.
 * [Extension Shortcuts](https://github.com/stdAri/xExtension-ExtensionShortcuts): Lists every enabled extension that has a configuration page in the settings menu (sidebar and header gear menu), so its settings are one click away.
+
+### By [@alteredpark](https://github.com/alteredpark)
+
+* [KumoFavicons](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoFavicons): Refreshes ageing feed icons after scheduled feed refreshes, a few at a time, so pages never wait for an icon download (system extension).
+* [KumoReader](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoReader): Drops YouTube Shorts, lists video chapters under the player, pauses videos you leave, adds a published-date column and aligns the star and read buttons, each with its own switch.
+* [KumoStash](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoStash): Sends starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, category destinations, filters, a retry queue, optional star removal and a *Share* button.
