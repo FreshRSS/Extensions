@@ -485,6 +485,55 @@
             "phpstan_errors": 0
         },
         {
+            "name": "KumoFavicons",
+            "author": "alteredpark",
+            "description": "Refreshes ageing feed icons in the background after scheduled feed refreshes, so pages never wait for an icon download.",
+            "version": "1.0.0",
+            "entrypoint": "KumoFavicons",
+            "type": "system",
+            "compatibility": "1.31.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "xExtension-KumoFavicons",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "KumoReader",
+            "author": "alteredpark",
+            "description": "Reading tweaks, each switched on separately: drop YouTube Shorts, list video chapters, pause videos you leave, a published-date column, and aligned star and read buttons.",
+            "version": "1.0.0",
+            "entrypoint": "KumoReader",
+            "type": "user",
+            "compatibility": "1.31.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "xExtension-KumoReader",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "KumoStash",
+            "author": "alteredpark",
+            "description": "Send starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, filters, a retry queue and a Share button.",
+            "version": "1.0.0",
+            "entrypoint": "KumoStash",
+            "type": "user",
+            "compatibility": "1.31.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "xExtension-KumoStash",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "KumoVision",
+            "author": "alteredpark",
+            "description": "A calm near-black blue theme with a compact sidebar and article list. Dark or light to match your device when automatic dark mode is on; otherwise light. Inspired by Gravity by Frank Yonnetti.",
+            "version": "1.0.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "KumoVision",
+            "phpstan_errors": 0
+        },
+        {
             "name": "LLM Classification",
             "author": "Alkarex",
             "description": "Tag incoming articles by calling an OpenAI-compatible LLM API",
