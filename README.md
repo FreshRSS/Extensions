@@ -306,3 +306,7 @@ There are some FreshRSS extensions out there, developed by community members.
 * [KumoFavicons](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoFavicons): Refreshes ageing feed icons after scheduled feed refreshes, a few at a time, so pages never wait for an icon download (system extension).
 * [KumoReader](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoReader): Drops YouTube Shorts, lists video chapters under the player, pauses videos you leave, adds a published-date column and aligns the star and read buttons, each with its own switch.
 * [KumoStash](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoStash): Sends starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, category destinations, filters, a retry queue, optional star removal and a *Share* button.
+
+### By [@agentoprimus](https://github.com/agentoprimus)
+
+* [Save Article](https://github.com/agentoprimus/freshrss-save-article): Save any web page by its URL, even if you do not subscribe to its site: the readable text is stored as a normal article in a “Saved articles” feed.
