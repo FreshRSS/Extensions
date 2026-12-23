@@ -1,0 +1,9 @@
+{
+	"name": "Tensorust public feeds",
+	"author": "Mattbusel",
+	"description": "Turn explicitly marked Instagram profiles and LinkedIn job searches into public subscriptions using Tensorust.",
+	"version": "1.0.0",
+	"entrypoint": "Tensorust",
+	"type": "user",
+	"compatibility": "1.29.0"
+}

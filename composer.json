@@ -72,6 +72,7 @@
 		"test-grid-view": "php tests/GridViewTest.php",
 		"test-image-proxy": "php tests/ImageProxyTest.php",
 		"test-plain-text-diff": "php tests/PlainTextDiffTest.php",
+		"test-tensorust": "php tests/TensorustTest.php",
 		"test-youtube": "php tests/YouTubeTest.php",
 		"test": [
 			"@php-lint",
@@ -79,6 +80,7 @@
 			"@test-grid-view",
 			"@test-image-proxy",
 			"@test-plain-text-diff",
+			"@test-tensorust",
 			"@test-youtube",
 			"@phpcs",
 			"@phpstan"
