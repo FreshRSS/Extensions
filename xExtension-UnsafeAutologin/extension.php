@@ -35,7 +35,7 @@ final class UnsafeAutologinExtension extends Minz_Extension {
 		if ($ok) {
 			FreshRSS_Context::initUser($username);
 			FreshRSS_FormAuth::deleteCookie();
-			Minz_Session::regenerateID('FreshRSS');
+			Minz_Session::regenerateID(session_name() ?: 'FreshRSS');	// The session cookie has a name specific to each instance since FreshRSS 1.31.1
 			Minz_Session::_params([
 				Minz_User::CURRENT_USER => $username,
 				'passwordHash' => $s,
