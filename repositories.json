@@ -208,4 +208,7 @@
 }, {
 	"url": "https://github.com/alteredpark/Kumo",
 	"type": "git"
+}, {
+	"url": "https://github.com/agentoprimus/freshrss-save-article",
+	"type": "git"
 }]
