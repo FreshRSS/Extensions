@@ -1,0 +1,51 @@
+<?php
+	declare(strict_types=1);
+	/** @var AssetFeedClassifierExtension $this */
+	$selected = $this->getFeedIds();
+	$feeds = FreshRSS_Factory::createFeedDao()->listFeeds();
+?>
+<form action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post">
+	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
+
+	<legend><?= _t('ext.assetfeed_classifier.title') ?></legend>
+
+	<div class="form-group">
+		<label class="group-name" for="api_key"><?= _t('ext.assetfeed_classifier.api_key') ?></label>
+		<div class="group-controls">
+			<input type="password" name="api_key" id="api_key" class="w100" autocomplete="off" value="<?=
+				htmlspecialchars($this->getUserConfigurationString('api_key') ?? '', ENT_COMPAT, 'UTF-8') ?>" />
+			<p class="help"><?= _t('ext.assetfeed_classifier.api_key_help') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="group-name" for="feed_ids"><?= _t('ext.assetfeed_classifier.feeds') ?></label>
+		<div class="group-controls">
+			<select name="feed_ids[]" id="feed_ids" class="w100" multiple size="10">
+				<?php foreach ($feeds as $feed) { ?>
+					<option value="<?= $feed->id() ?>"<?= in_array($feed->id(), $selected, true) ? ' selected' : '' ?>><?=
+						htmlspecialchars($feed->name(), ENT_COMPAT, 'UTF-8') ?></option>
+				<?php } ?>
+			</select>
+			<p class="help"><?= _t('ext.assetfeed_classifier.feeds_help') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<div class="group-controls">
+			<label class="checkbox" for="mark_promo_read">
+				<input type="checkbox" name="mark_promo_read" id="mark_promo_read" value="1"<?=
+					$this->getUserConfigurationBool('mark_promo_read') === true ? ' checked' : '' ?> />
+				<?= _t('ext.assetfeed_classifier.mark_promo_read') ?>
+			</label>
+			<p class="help"><?= _t('ext.assetfeed_classifier.mark_promo_read_help') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group form-actions">
+		<div class="group-controls">
+			<button type="submit" class="btn btn-important"><?= _t('gen.action.submit') ?></button>
+			<button type="reset" class="btn"><?= _t('gen.action.cancel') ?></button>
+		</div>
+	</div>
+</form>
