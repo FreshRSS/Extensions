@@ -35,12 +35,14 @@ final class ShareByEmailExtension extends Minz_Extension {
 		if (Minz_Request::isPost()) {
 			$defaultRecipient = Minz_Request::paramString('share_by_email_default_recipient', plaintext: true);
 			if ($defaultRecipient !== '' && !self::isValidEmailAddress($defaultRecipient)) {
+				$params = ['e' => $this->getName()];
+				if (Minz_Request::paramBoolean('slider')) {
+					$params += ['slider' => '1', '#' => 'slider'];
+				}
 				Minz_Request::bad(_t('user.email.feedback.invalid'), [
 					'c' => 'extension',
 					'a' => 'configure',
-					'params' => [
-						'e' => $this->getName(),
-					],
+					'params' => $params,
 				]);
 				return;
 			}

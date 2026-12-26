@@ -106,7 +106,7 @@
 }, {
 	"url": "https://github.com/veverkap/xExtension-karakeep-button",
 	"type": "git"
-},  {
+}, {
 	"url": "https://github.com/civilblur/youlag",
 	"type": "git"
 }, {
@@ -119,14 +119,14 @@
 	"url": "https://github.com/featurecreep-cron/freshrss-extensions",
 	"type": "git"
 }, {
-  "url": "https://codeberg.org/strubbl/xExtension-ShowURL",
-  "type": "git"
+	"url": "https://codeberg.org/strubbl/xExtension-ShowURL",
+	"type": "git"
 }, {
-  "url": "https://github.com/juherr/xExtension-KillTheNews",
-  "type": "git"
+	"url": "https://github.com/juherr/xExtension-KillTheNews",
+	"type": "git"
 }, {
-  "url": "https://github.com/caglaryalcin/xExtension-ThreePaneReader",
-  "type": "git"
+	"url": "https://github.com/caglaryalcin/xExtension-ThreePaneReader",
+	"type": "git"
 }, {
 	"url": "https://codeberg.org/sanpo/xExtension-AppleMusicArtist",
 	"type": "git"
@@ -191,6 +191,9 @@
 	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-InstagramProfiles",
 	"type": "git"
 }, {
+	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-RedditSubreddits",
+	"type": "git"
+}, {
 	"url": "https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits",
 	"type": "git"
 }, {
@@ -204,5 +207,8 @@
 	"type": "git"
 }, {
 	"url": "https://github.com/konkere/xExtension-EntityExorcist",
+	"type": "git"
+}, {
+	"url": "https://github.com/alteredpark/Kumo",
 	"type": "git"
 }]

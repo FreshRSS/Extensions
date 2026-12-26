@@ -25,18 +25,12 @@ final class UnsafeAutologinExtension extends Minz_Extension {
 			return true;
 		}
 
-		if (!FreshRSS_user_Controller::checkUsername($username) || !FreshRSS_user_Controller::userExists($username)) {
-			Minz_Request::bad(
-				_t('feedback.auth.login.invalid'),
-				['c' => 'index', 'a' => 'index']
-			);
-			return false;
-		}
-
-		$config = FreshRSS_UserConfiguration::getForUser($username);
+		// Same checks as the login form of FreshRSS
+		$config = FreshRSS_user_Controller::checkUsername($username) && FreshRSS_user_Controller::userExists($username) ?
+			FreshRSS_UserConfiguration::getForUser($username) : null;
 
 		$s = $config->passwordHash ?? '';
-		$ok = password_verify($password, $s);
+		$ok = $config !== null && $config->enabled && $s !== '' && FreshRSS_FormAuth::checkCredentials($username, $s, $password);
 
 		if ($ok) {
 			FreshRSS_Context::initUser($username);
@@ -58,11 +52,11 @@ final class UnsafeAutologinExtension extends Minz_Extension {
 			return false;
 		}
 
-		Minz_Log::warning('Unsafe password mismatch for user ' . $username, USERS_PATH . '/' . $username . '/log.txt');
-		Minz_Request::bad(
-			_t('feedback.auth.login.invalid'),
-			['c' => 'index', 'a' => 'index']
-		);
+		// Same log message and HTTP status as the login form of FreshRSS, e.g. for fail2ban
+		$ip_address = Minz_Request::connectionRemoteAddress();
+		Minz_Log::warning("Password mismatch for user={$username}, ip_address={$ip_address} (unsafe autologin)");
+		Minz_Request::setBadNotification(_t('feedback.auth.login.invalid'));
+		Minz_Request::forward(['c' => 'auth', 'a' => 'login'], redirect: true, httpCode: 403);
 		return false;
 	}
 }

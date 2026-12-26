@@ -10,7 +10,8 @@
             "type": "user",
             "url": "https://github.com/deimosfr/xExtension-AiSummary",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Af_Readability",
@@ -21,7 +22,8 @@
             "type": "user",
             "url": "https://github.com/Niehztog/freshrss-af-readability",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Apple Music Artist Feed",
@@ -32,18 +34,20 @@
             "description": "Subscribe to an Apple Music artist's releases by pasting their Apple Music artist page URL.",
             "url": "https://codeberg.org/sanpo/xExtension-AppleMusicArtist",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 1
         },
         {
             "name": "ArticleSummary",
             "author": "Liang",
             "description": "Generate article summaries using OpenAI-compatible language model APIs. Supports both OpenAI and Ollama providers with a user-friendly configuration interface.",
-            "version": "0.5.2",
+            "version": "0.6.0",
             "entrypoint": "ArticleSummary",
             "type": "user",
             "url": "https://github.com/LiangWei88/xExtension-ArticleSummary",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Auto Refresh",
@@ -54,7 +58,8 @@
             "type": "user",
             "url": "https://github.com/Eisa01/FreshRSS---Auto-Refresh-Extension",
             "method": "git",
-            "directory": "xExtension-AutoRefresh"
+            "directory": "xExtension-AutoRefresh",
+            "phpstan_errors": 0
         },
         {
             "name": "AutoTTL",
@@ -65,7 +70,8 @@
             "type": "user",
             "url": "https://github.com/mgnsk/FreshRSS-AutoTTL",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Black List",
@@ -76,7 +82,8 @@
             "type": "system",
             "url": "https://github.com/cn-tools/cntools_FreshRssExtensions",
             "method": "git",
-            "directory": "xExtension-BlackList"
+            "directory": "xExtension-BlackList",
+            "phpstan_errors": 0
         },
         {
             "name": "Broad Site Icon Fetcher",
@@ -87,7 +94,8 @@
             "type": "user",
             "url": "https://github.com/bowencool/xExtension-BroadIconFetcher",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Clickable Links",
@@ -98,7 +106,8 @@
             "type": "user",
             "url": "https://github.com/kapdap/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-ClickableLinks"
+            "directory": "xExtension-ClickableLinks",
+            "phpstan_errors": 0
         },
         {
             "name": "Colorful List",
@@ -109,7 +118,8 @@
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-ColorfulList"
+            "directory": "xExtension-ColorfulList",
+            "phpstan_errors": 0
         },
         {
             "name": "Comics in feed",
@@ -120,7 +130,8 @@
             "type": "system",
             "url": "https://github.com/giventofly/freshrss-comicsinfeed",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 1
         },
         {
             "name": "Compact Reader",
@@ -131,7 +142,8 @@
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-CompactReader"
+            "directory": "xExtension-CompactReader",
+            "phpstan_errors": 0
         },
         {
             "name": "Copy2Clipboard",
@@ -142,7 +154,8 @@
             "type": "user",
             "url": "https://github.com/cn-tools/cntools_FreshRssExtensions",
             "method": "git",
-            "directory": "xExtension-Copy2Clipboard"
+            "directory": "xExtension-Copy2Clipboard",
+            "phpstan_errors": 0
         },
         {
             "name": "Daily Digest",
@@ -154,7 +167,8 @@
             "compatibility": "1.28.0",
             "url": "https://github.com/stdAri/xExtension-DailyDigest",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Date Format",
@@ -165,18 +179,20 @@
             "type": "user",
             "url": "https://github.com/aledeg/xExtension-DateFormat",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Extension Manager",
             "author": "featurecreep-cron",
             "description": "Install, update, and remove extensions from the settings page",
-            "version": "0.6.6",
+            "version": "0.6.7",
             "entrypoint": "ExtensionManager",
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-ExtensionManager"
+            "directory": "xExtension-ExtensionManager",
+            "phpstan_errors": 0
         },
         {
             "name": "Extension Shortcuts",
@@ -188,7 +204,8 @@
             "compatibility": "1.28.0",
             "url": "https://github.com/stdAri/xExtension-ExtensionShortcuts",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Feed Digest",
@@ -199,7 +216,8 @@
             "type": "system",
             "url": "https://github.com/fengchang/xExtension-FeedDigest",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 2
         },
         {
             "name": "Feed Priority Shortcut",
@@ -210,7 +228,8 @@
             "type": "user",
             "url": "https://github.com/aidistan/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-FeedPriorityShortcut"
+            "directory": "xExtension-FeedPriorityShortcut",
+            "phpstan_errors": 0
         },
         {
             "name": "FeedTitleBuilder",
@@ -221,18 +240,20 @@
             "type": "user",
             "url": "https://github.com/cn-tools/cntools_FreshRssExtensions",
             "method": "git",
-            "directory": "xExtension-FeedTitleBuilder"
+            "directory": "xExtension-FeedTitleBuilder",
+            "phpstan_errors": 0
         },
         {
             "name": "FetchAndSummarize",
-            "author": "FetchAndSummarize contributors",
+            "author": "CevvalKoala",
             "description": "Fetch article text and create an inline AI summary",
-            "version": "1.2.1",
+            "version": "2.3.0",
             "entrypoint": "FetchAndSummarize",
             "type": "user",
             "url": "https://github.com/cevvalkoala/xExtension-FetchAndSummarize",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "FilterTitle",
@@ -243,7 +264,8 @@
             "type": "system",
             "url": "https://github.com/cn-tools/cntools_FreshRssExtensions",
             "method": "git",
-            "directory": "xExtension-FilterTitle"
+            "directory": "xExtension-FilterTitle",
+            "phpstan_errors": 0
         },
         {
             "name": "Fixed Nav Menu",
@@ -254,7 +276,8 @@
             "type": "user",
             "url": "https://github.com/oyox/FreshRSS-extensions",
             "method": "git",
-            "directory": "xExtension-FixedNavMenu"
+            "directory": "xExtension-FixedNavMenu",
+            "phpstan_errors": 0
         },
         {
             "name": "Form Captcha",
@@ -265,18 +288,20 @@
             "type": "system",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-Captcha"
+            "directory": "xExtension-Captcha",
+            "phpstan_errors": 0
         },
         {
             "name": "Fresh Vibes View",
             "author": "Try all the things",
             "description": "Provides a Netvibes-like dashboard view with draggable feed containers.",
-            "version": "1.9.3",
+            "version": "1.9.4",
             "entrypoint": "FreshVibesView",
             "type": "user",
             "url": "https://github.com/tryallthethings/freshvibes",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "FreshRss FlareSolverr",
@@ -287,7 +312,8 @@
             "type": "system",
             "url": "https://github.com/ravenscroftj/freshrss-flaresolverr-extension",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "GReader Redate",
@@ -298,7 +324,8 @@
             "type": "user",
             "url": "https://codeberg.org/javerous/freshrss-greader-redate",
             "method": "git",
-            "directory": "xExtension-GReaderRedate"
+            "directory": "xExtension-GReaderRedate",
+            "phpstan_errors": 0
         },
         {
             "name": "Google News Top Stories",
@@ -309,19 +336,21 @@
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-GoogleNewsTopStories",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Grid View",
             "author": "Marius Stroe &lt;https://github.com/mstroe&gt;",
             "description": "A grid/card view for displaying feeds with images, configurable 2-4 columns, FreshRSS native share integration, and browser reader mode support",
-            "version": "1.1.2",
+            "version": "1.1.4",
             "entrypoint": "GridView",
             "type": "user",
             "compatibility": "1.28.0",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-GridView"
+            "directory": "xExtension-GridView",
+            "phpstan_errors": 0
         },
         {
             "name": "Hacker News Points",
@@ -332,7 +361,8 @@
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-HackerNewsPoints",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Heatmap",
@@ -343,7 +373,8 @@
             "type": "user",
             "url": "https://github.com/iovictor/xExtension-Heatmap",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Hugging Face Papers",
@@ -354,7 +385,8 @@
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-HuggingFacePapers",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Image Cache",
@@ -365,18 +397,20 @@
             "type": "user",
             "url": "https://github.com/Victrid/freshrss-image-cache-plugin",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Image Proxy",
             "author": "Frans de Jonge",
             "description": "No insecure content warnings or disappearing images.",
-            "version": "1.1.0",
+            "version": "1.1.1",
             "entrypoint": "ImageProxy",
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-ImageProxy"
+            "directory": "xExtension-ImageProxy",
+            "phpstan_errors": 0
         },
         {
             "name": "Instagram Profiles",
@@ -387,7 +421,8 @@
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-InstagramProfiles",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Invidious Video Feed",
@@ -398,7 +433,8 @@
             "type": "system",
             "url": "https://github.com/Korbak/freshrss-invidious",
             "method": "git",
-            "directory": "xExtension-Invidious"
+            "directory": "xExtension-Invidious",
+            "phpstan_errors": 0
         },
         {
             "name": "Invidious Video Feed",
@@ -409,7 +445,8 @@
             "type": "user",
             "url": "https://github.com/tunbridgep/freshrss-invidious",
             "method": "git",
-            "directory": "xExtension-Invidious"
+            "directory": "xExtension-Invidious",
+            "phpstan_errors": 0
         },
         {
             "name": "Karakeep Button",
@@ -420,7 +457,8 @@
             "type": "user",
             "url": "https://github.com/veverkap/xExtension-karakeep-button",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Keep Folder State",
@@ -431,7 +469,8 @@
             "type": "user",
             "url": "https://github.com/oyox/FreshRSS-extensions",
             "method": "git",
-            "directory": "xExtension-KeepFolderState"
+            "directory": "xExtension-KeepFolderState",
+            "phpstan_errors": 0
         },
         {
             "name": "KillTheNews",
@@ -442,7 +481,57 @@
             "type": "user",
             "url": "https://github.com/juherr/xExtension-KillTheNews",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "KumoFavicons",
+            "author": "alteredpark",
+            "description": "Refreshes ageing feed icons in the background after scheduled feed refreshes, so pages never wait for an icon download.",
+            "version": "1.0.0",
+            "entrypoint": "KumoFavicons",
+            "type": "system",
+            "compatibility": "1.31.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "xExtension-KumoFavicons",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "KumoReader",
+            "author": "alteredpark",
+            "description": "Reading tweaks, each switched on separately: drop YouTube Shorts, list video chapters, pause videos you leave, a published-date column, and aligned star and read buttons.",
+            "version": "1.0.0",
+            "entrypoint": "KumoReader",
+            "type": "user",
+            "compatibility": "1.31.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "xExtension-KumoReader",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "KumoStash",
+            "author": "alteredpark",
+            "description": "Send starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, filters, a retry queue and a Share button.",
+            "version": "1.0.0",
+            "entrypoint": "KumoStash",
+            "type": "user",
+            "compatibility": "1.31.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "xExtension-KumoStash",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "KumoVision",
+            "author": "alteredpark",
+            "description": "A calm near-black blue theme with a compact sidebar and article list. Dark or light to match your device when automatic dark mode is on; otherwise light. Inspired by Gravity by Frank Yonnetti.",
+            "version": "1.0.0",
+            "url": "https://github.com/alteredpark/Kumo",
+            "method": "git",
+            "directory": "KumoVision",
+            "phpstan_errors": 0
         },
         {
             "name": "LLM Classification",
@@ -454,7 +543,8 @@
             "compatibility": "1.28.2",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-LlmClassification"
+            "directory": "xExtension-LlmClassification",
+            "phpstan_errors": 0
         },
         {
             "name": "LaTeX support",
@@ -465,7 +555,8 @@
             "type": "user",
             "url": "https://github.com/aledeg/xExtension-LatexSupport",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Mark As Read Existing",
@@ -476,7 +567,8 @@
             "type": "user",
             "url": "https://github.com/bullitt186/FreshRSS-MarkAsReadExisting",
             "method": "git",
-            "directory": "xExtension-MarkAsReadExisting"
+            "directory": "xExtension-MarkAsReadExisting",
+            "phpstan_errors": 0
         },
         {
             "name": "Mark Feed Read On Badge Click",
@@ -487,7 +579,8 @@
             "type": "user",
             "url": "https://github.com/StathisZ/freshrss-mark-read-on-click",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Mark Previous as Read",
@@ -498,7 +591,8 @@
             "type": "user",
             "url": "https://github.com/kalvn/freshrss-mark-previous-as-read",
             "method": "git",
-            "directory": "xExtension-MarkPreviousAsRead"
+            "directory": "xExtension-MarkPreviousAsRead",
+            "phpstan_errors": 0
         },
         {
             "name": "Mobile Scroll Menu",
@@ -509,7 +603,8 @@
             "type": "user",
             "url": "https://github.com/oyox/FreshRSS-extensions",
             "method": "git",
-            "directory": "xExtension-MobileScrollMenu"
+            "directory": "xExtension-MobileScrollMenu",
+            "phpstan_errors": 0
         },
         {
             "name": "News Assistant",
@@ -520,7 +615,8 @@
             "type": "user",
             "url": "https://github.com/reply2future/xExtension-NewsAssistant",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Paywall",
@@ -531,7 +627,21 @@
             "type": "user",
             "url": "https://github.com/aledeg/xExtension-Paywall",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "Plain Text Diff",
+            "author": "Alkarex",
+            "description": "Alternative diff algorithm, providing a git-like marking of the changes between successive versions of plain-text feeds.",
+            "version": "0.1",
+            "compatibility": "1.31.1",
+            "entrypoint": "PlainTextDiff",
+            "type": "user",
+            "url": "https://github.com/FreshRSS/Extensions",
+            "method": "git",
+            "directory": "xExtension-PlainTextDiff",
+            "phpstan_errors": 0
         },
         {
             "name": "Podcast Player",
@@ -542,18 +652,20 @@
             "type": "user",
             "url": "https://github.com/Minimistro32/freshrss-podcast-player",
             "method": "git",
-            "directory": "xExtension-PodcastPlayer"
+            "directory": "xExtension-PodcastPlayer",
+            "phpstan_errors": 0
         },
         {
             "name": "Quick Collapse",
             "author": "romibi and Marien Fressinaud",
             "description": "Quickly change from folded to unfolded articles",
-            "version": "1.0.4",
+            "version": "1.0.5",
             "entrypoint": "QuickCollapse",
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-QuickCollapse"
+            "directory": "xExtension-QuickCollapse",
+            "phpstan_errors": 0
         },
         {
             "name": "QuickFilter",
@@ -564,7 +676,8 @@
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-QuickFilter"
+            "directory": "xExtension-QuickFilter",
+            "phpstan_errors": 0
         },
         {
             "name": "RSS-Bridge",
@@ -575,7 +688,8 @@
             "type": "system",
             "url": "https://github.com/DevonHess/FreshRSS-Extensions",
             "method": "git",
-            "directory": "xExtension-RssBridge"
+            "directory": "xExtension-RssBridge",
+            "phpstan_errors": 0
         },
         {
             "name": "RateLimitFeeds",
@@ -586,7 +700,8 @@
             "type": "system",
             "url": "https://github.com/pe1uca/xExtension-RateLimiter",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Readable",
@@ -597,7 +712,8 @@
             "type": "user",
             "url": "https://github.com/printfuck/xExtension-Readable",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Readeck Button",
@@ -608,18 +724,20 @@
             "type": "user",
             "url": "https://github.com/Joedmin/xExtension-readeck-button",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "ReadingTime",
             "author": "Lapineige, hkcomori",
             "description": "Add a reading time estimation next to each article",
-            "version": "1.6.3",
+            "version": "1.7.2",
             "entrypoint": "ReadingTime",
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-ReadingTime"
+            "directory": "xExtension-ReadingTime",
+            "phpstan_errors": 0
         },
         {
             "name": "Recently Read",
@@ -630,7 +748,8 @@
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-RecentlyRead"
+            "directory": "xExtension-RecentlyRead",
+            "phpstan_errors": 0
         },
         {
             "name": "Reddit Image",
@@ -641,7 +760,20 @@
             "type": "user",
             "url": "https://github.com/aledeg/xExtension-RedditImage",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "Reddit Subreddits",
+            "author": "shcheglovnd",
+            "description": "Subreddits as feeds again after Reddit switched RSS off: reads subreddit listings with a Reddit session the way Firefox does, laid out like Reddit’s own RSS and with the same post IDs, so old .rss subscriptions carry on.",
+            "version": "0.1.0",
+            "entrypoint": "RedditSubreddits",
+            "type": "user",
+            "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-RedditSubreddits",
+            "method": "git",
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Remove emojis",
@@ -652,7 +784,8 @@
             "type": "user",
             "url": "https://github.com/cn-tools/cntools_FreshRssExtensions",
             "method": "git",
-            "directory": "xExtension-RemoveEmojis"
+            "directory": "xExtension-RemoveEmojis",
+            "phpstan_errors": 0
         },
         {
             "name": "Retry-After Allowlist",
@@ -663,7 +796,8 @@
             "type": "system",
             "url": "https://github.com/bowencool/xExtension-RetryAfterAllowlist",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Right-Click Actions",
@@ -674,7 +808,8 @@
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-RightClickActions"
+            "directory": "xExtension-RightClickActions",
+            "phpstan_errors": 0
         },
         {
             "name": "Save Audio",
@@ -685,7 +820,8 @@
             "type": "user",
             "url": "https://github.com/cevvalkoala/xExtension-SaveAudio",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "SendToMyJD2",
@@ -696,18 +832,20 @@
             "type": "user",
             "url": "https://github.com/cn-tools/cntools_FreshRssExtensions",
             "method": "git",
-            "directory": "xExtension-SendToMyJD2"
+            "directory": "xExtension-SendToMyJD2",
+            "phpstan_errors": 1
         },
         {
             "name": "Share By Email",
             "author": "Marien Fressinaud",
             "description": "Improve the sharing by email system.",
-            "version": "0.5.0",
+            "version": "0.5.2",
             "entrypoint": "ShareByEmail",
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-ShareByEmail"
+            "directory": "xExtension-ShareByEmail",
+            "phpstan_errors": 0
         },
         {
             "name": "Share to Linkwarden",
@@ -718,7 +856,8 @@
             "type": "user",
             "url": "https://github.com/daften/xExtension-ShareToLinkwarden",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Show entry URL",
@@ -729,29 +868,32 @@
             "type": "user",
             "url": "https://codeberg.org/strubbl/xExtension-ShowURL",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "ShowFeedID",
             "author": "math-GH, Inverle",
             "description": "Show the ID of feed and category",
-            "version": "0.4.3",
+            "version": "0.4.4",
             "entrypoint": "ShowFeedID",
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-showFeedID"
+            "directory": "xExtension-showFeedID",
+            "phpstan_errors": 0
         },
         {
             "name": "Silent Refresh",
             "author": "featurecreep-cron",
             "description": "Updates unread counts without interrupting your reading",
-            "version": "0.2.0",
+            "version": "0.2.1",
             "entrypoint": "SilentRefresh",
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-SilentRefresh"
+            "directory": "xExtension-SilentRefresh",
+            "phpstan_errors": 0
         },
         {
             "name": "Site Rate Limits",
@@ -762,7 +904,8 @@
             "type": "system",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Smart Mobile Menu",
@@ -773,7 +916,8 @@
             "type": "user",
             "url": "https://github.com/oyox/FreshRSS-extensions",
             "method": "git",
-            "directory": "xExtension-SmartMobileMenu"
+            "directory": "xExtension-SmartMobileMenu",
+            "phpstan_errors": 0
         },
         {
             "name": "Sticky Feeds",
@@ -784,7 +928,8 @@
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-StickyFeeds"
+            "directory": "xExtension-StickyFeeds",
+            "phpstan_errors": 0
         },
         {
             "name": "Sticky Reader",
@@ -795,7 +940,8 @@
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-StickyReader"
+            "directory": "xExtension-StickyReader",
+            "phpstan_errors": 0
         },
         {
             "name": "Tag Emoji",
@@ -806,7 +952,8 @@
             "type": "user",
             "url": "https://github.com/barrymieny/xExtension-TagEmoji",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "TagEZ",
@@ -817,7 +964,8 @@
             "type": "user",
             "url": "https://github.com/Marc-T/xExtension-TagEZ",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Telegraaf Premium Tag",
@@ -828,18 +976,20 @@
             "type": "user",
             "url": "https://github.com/barrymieny/xExtension-TelegraafPremiumTag",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Telegram Channels",
             "author": "shcheglovnd",
             "description": "Follow public Telegram channels directly — no RSSHub or other proxy. Reads the channel’s public web preview (t.me/s/…), with all photos of a post.",
-            "version": "0.1.1",
+            "version": "0.1.2",
             "entrypoint": "TelegramChannels",
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-TelegramChannels",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Theme Mode Synchronizer",
@@ -850,18 +1000,20 @@
             "type": "user",
             "url": "https://github.com/aidistan/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-ThemeModeSynchronizer"
+            "directory": "xExtension-ThemeModeSynchronizer",
+            "phpstan_errors": 0
         },
         {
             "name": "Three Pane Reader",
             "author": "caglaryalcin",
             "description": "An Inoreader-style three-pane reading layout for FreshRSS: navigation, article list, and article content side by side.",
-            "version": "1.17",
+            "version": "1.17.1",
             "entrypoint": "ThreePaneReader",
             "type": "user",
             "url": "https://github.com/caglaryalcin/xExtension-ThreePaneReader",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "ThreePanesView",
@@ -872,29 +1024,32 @@
             "type": "user",
             "url": "https://framagit.org/nicofrand/xextension-threepanesview",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Title Dedup",
-            "author": "hao.chen",
+            "author": "hao.chen, konkere",
             "description": "Mark target feed entries as read when their title already exists in source feeds.",
-            "version": "0.1.0",
+            "version": "0.2.0",
             "entrypoint": "TitleDedup",
-            "type": "system",
+            "type": "user",
             "url": "https://github.com/chenhaoc/freshrss-dedup-extension",
             "method": "git",
-            "directory": "xExtension-TitleDedup"
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Title-Wrap",
             "author": "₣rans de Jonge, Joris Kinable",
             "description": "Applies a line-wrap to long article titles, as opposed to truncating the title when it overflows its display area.",
-            "version": "0.3.1",
+            "version": "0.3.2",
             "entrypoint": "TitleWrap",
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-TitleWrap"
+            "directory": "xExtension-TitleWrap",
+            "phpstan_errors": 0
         },
         {
             "name": "Touch Control",
@@ -905,7 +1060,8 @@
             "type": "user",
             "url": "https://github.com/oyox/FreshRSS-extensions",
             "method": "git",
-            "directory": "xExtension-TouchControl"
+            "directory": "xExtension-TouchControl",
+            "phpstan_errors": 0
         },
         {
             "name": "Translate Google",
@@ -916,7 +1072,8 @@
             "type": "user",
             "url": "https://github.com/profduweb/xExtension-TranslateGoogle",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "TranslateTitlesCN",
@@ -927,7 +1084,8 @@
             "type": "user",
             "url": "https://github.com/jacob2826/FreshRSS-TranslateTitlesCN",
             "method": "git",
-            "directory": "TranslateTitlesCN"
+            "directory": "TranslateTitlesCN",
+            "phpstan_errors": 11
         },
         {
             "name": "TwitchChannel2RssFeed",
@@ -938,18 +1096,20 @@
             "type": "user",
             "url": "https://github.com/babico/xExtension-TwitchChannel2RssFeed",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Unsafe Autologin",
             "author": "Inverle",
             "description": "Brings back removed unsafe autologin feature from FreshRSS",
-            "version": "1.0.2",
+            "version": "1.0.3",
             "entrypoint": "UnsafeAutologin",
             "type": "system",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-UnsafeAutologin"
+            "directory": "xExtension-UnsafeAutologin",
+            "phpstan_errors": 0
         },
         {
             "name": "Wallabag Button",
@@ -960,7 +1120,8 @@
             "type": "user",
             "url": "https://github.com/Joedmin/xExtension-wallabag-button",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Webhook",
@@ -972,7 +1133,8 @@
             "compatibility": "1.28.2",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-Webhook"
+            "directory": "xExtension-Webhook",
+            "phpstan_errors": 0
         },
         {
             "name": "White List",
@@ -983,29 +1145,32 @@
             "type": "system",
             "url": "https://github.com/aledeg/xExtension-WhiteList",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "Word highlighter",
             "author": "Lukas Melega",
             "description": "Highlight specific words",
-            "version": "0.0.4",
+            "version": "0.0.7",
             "entrypoint": "WordHighlighter",
             "type": "user",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-WordHighlighter"
+            "directory": "xExtension-WordHighlighter",
+            "phpstan_errors": 0
         },
         {
             "name": "X Profiles",
             "author": "shcheglovnd",
             "description": "Follow X (Twitter) profiles directly — no Nitter or other proxy, no X account. Reads the latest posts from the page X shows logged-out visitors, with photos, videos and quotes.",
-            "version": "0.1.4",
+            "version": "0.1.7",
             "entrypoint": "XProfiles",
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-XProfiles",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "YouTube Channels",
@@ -1016,40 +1181,45 @@
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-YouTubeChannels",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "YouTube Duration",
             "author": "CevvalKoala",
             "description": "Adds YouTube video duration or Shorts markers to new YouTube entry titles using the YouTube Data API. Uses a local cache and configurable system-wide formatting.",
-            "version": "2.0.2",
+            "version": "2.1.0",
             "entrypoint": "YouTubeDuration",
             "type": "system",
             "url": "https://github.com/cevvalkoala/xExtension-YouTubeDuration",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "YouTube Embed Fix",
             "author": "featurecreep-cron",
             "description": "Fix YouTube embed playback in article content by adding origin parameter",
-            "version": "0.1.2",
+            "version": "0.1.3",
             "entrypoint": "YouTubeEmbed",
             "type": "user",
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
-            "directory": "xExtension-YouTubeEmbed"
+            "directory": "xExtension-YouTubeEmbed",
+            "phpstan_errors": 0
         },
         {
             "name": "YouTube Video Feed",
             "author": "Kevin Papst, Inverle",
             "description": "Embed YouTube feeds inside article content.",
-            "version": "1.4.1",
+            "version": "1.6.2",
             "entrypoint": "YouTube",
             "type": "user",
+            "compatibility": "1.29.0",
             "url": "https://github.com/FreshRSS/Extensions",
             "method": "git",
-            "directory": "xExtension-YouTube"
+            "directory": "xExtension-YouTube",
+            "phpstan_errors": 0
         },
         {
             "name": "YouTubeChannel2RssFeed",
@@ -1060,7 +1230,8 @@
             "type": "user",
             "url": "https://github.com/cn-tools/cntools_FreshRssExtensions",
             "method": "git",
-            "directory": "xExtension-YouTubeChannel2RssFeed"
+            "directory": "xExtension-YouTubeChannel2RssFeed",
+            "phpstan_errors": 0
         },
         {
             "name": "Youlag",
@@ -1071,7 +1242,8 @@
             "type": "user",
             "url": "https://github.com/civilblur/youlag",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 3
         },
         {
             "name": "alphaXiv Papers",
@@ -1082,7 +1254,8 @@
             "type": "user",
             "url": "https://github.com/shcheglovnd/FreshRSS-xExtension-AlphaXivPapers",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         },
         {
             "name": "freshrss-translate-summary",
@@ -1093,7 +1266,8 @@
             "type": "user",
             "url": "https://github.com/wogong/freshrss-translate-summary",
             "method": "git",
-            "directory": "."
+            "directory": ".",
+            "phpstan_errors": 0
         }
     ]
 }
