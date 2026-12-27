@@ -1,0 +1,31 @@
+<?php
+
+return array(
+	'yt_videos' => array(
+		'embed_videos' => 'Incorporar vídeos nos artigos',
+		'autosize' => 'Ajustar automaticamente o tamanho do leitor',
+		'height' => 'Altura do leitor',
+		'width' => 'Largura do leitor',
+		'show_content' => 'Mostrar o conteúdo dos feeds',
+		'download_channel_icons' => 'Usar automaticamente os ícones dos canais',
+		'fetch_channel_icons' => 'Obter os ícones de todos os canais',
+		'reset_channel_icons' => 'Repor os ícones de todos os canais',
+		'fetching_icons' => 'A obter os ícones',
+		'finished_fetching_icons' => 'Ícones obtidos.',
+		'use_nocookie' => 'Usar o domínio sem cookies www.youtube-nocookie.com',
+		'click_to_play' => 'Carregar o leitor só quando se clica na miniatura do vídeo',
+		'play' => 'Reproduzir: %s',
+		'watch_on_youtube' => 'Ver no YouTube',
+		'referrer_prompt' => 'O YouTube só reproduz vídeos incorporados quando consegue ver o endereço deste FreshRSS. Permitir que %s o veja?',
+		'referrer_prompt_help' => 'Isto adiciona-o aos “Sites autorizados a ver o endereço do seu servidor” das definições de privacidade. Caso contrário, os vídeos abrem no YouTube.',
+		'referrer_yes' => 'Sim, permitir',
+		'referrer_no' => 'Não, ver os vídeos no YouTube',
+		'referrer_not_allowed_anonymous' => 'O YouTube só reproduz vídeos incorporados quando consegue ver o endereço deste FreshRSS, o que não é permitido aqui.',
+		'referrer_prompt_setting' => 'Perguntar nos artigos se o YouTube pode ver o endereço do FreshRSS, quando não é permitido (caso contrário, os vídeos abrem no YouTube)',
+		'referrer_allowed' => '%s pode ver o endereço do seu servidor, de que o YouTube precisa para reproduzir vídeos incorporados:',
+		'referrer_not_allowed' => '%s não pode ver o endereço do seu servidor, de que o YouTube precisa para reproduzir vídeos incorporados:',
+		'privacy_settings' => 'Sites autorizados a ver o endereço do seu servidor (definições de privacidade)',
+		'use_nocookie_help' => 'O YouTube continua a precisar de ver o endereço do FreshRSS para reproduzir vídeos, por isso www.youtube-nocookie.com tem de estar nos sites autorizados a vê-lo, em vez de www.youtube.com.',
+		'click_to_play_help' => 'Até lá, só é carregada a miniatura, a partir do servidor de imagens do YouTube i.ytimg.com (a menos que a extensão Image Proxy a carregue através de um proxy).',
+	),
+);

@@ -183,6 +183,18 @@
             "phpstan_errors": 0
         },
         {
+            "name": "Entity Exorcist",
+            "author": "Konkere",
+            "description": "Exorcises malformed HTML entities from RSS article titles.",
+            "version": "0.1.1",
+            "entrypoint": "EntityExorcist",
+            "type": "user",
+            "url": "https://github.com/konkere/xExtension-EntityExorcist",
+            "method": "git",
+            "directory": ".",
+            "phpstan_errors": 0
+        },
+        {
             "name": "Extension Manager",
             "author": "featurecreep-cron",
             "description": "Install, update, and remove extensions from the settings page",
@@ -295,7 +307,7 @@
             "name": "Fresh Vibes View",
             "author": "Try all the things",
             "description": "Provides a Netvibes-like dashboard view with draggable feed containers.",
-            "version": "1.9.4",
+            "version": "1.10.0",
             "entrypoint": "FreshVibesView",
             "type": "user",
             "url": "https://github.com/tryallthethings/freshvibes",
@@ -809,6 +821,19 @@
             "url": "https://github.com/featurecreep-cron/freshrss-extensions",
             "method": "git",
             "directory": "xExtension-RightClickActions",
+            "phpstan_errors": 0
+        },
+        {
+            "name": "Save Article",
+            "author": "Agent Oprimus",
+            "description": "Save any web page by its URL, even if you do not subscribe to its site. The readable text is stored as a normal article in a “Saved articles” feed.",
+            "version": "0.1.2",
+            "entrypoint": "SaveArticle",
+            "type": "user",
+            "compatibility": "1.31.0",
+            "url": "https://github.com/agentoprimus/freshrss-save-article",
+            "method": "git",
+            "directory": "xExtension-SaveArticle",
             "phpstan_errors": 0
         },
         {
