@@ -18,6 +18,7 @@ final class GridViewExtension extends Minz_Extension {
 	private const DEFAULT_SORT_ORDER = 'DESC';
 
 	/**
+	 * @throws Minz_Exception
 	 * @throws Minz_PermissionDeniedException
 	 */
 	#[\Override]

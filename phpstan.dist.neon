@@ -24,6 +24,7 @@ parameters:
 	checkBenevolentUnionTypes: true
 	checkImplicitMixed: true
 	checkMissingOverrideMethodAttribute: true
+	checkUninitializedProperties: true
 	checkTooWideReturnTypesInProtectedAndPublicMethods: true
 	reportAnyTypeWideningInVarTag: true
 	reportPossiblyNonexistentConstantArrayOffset: true

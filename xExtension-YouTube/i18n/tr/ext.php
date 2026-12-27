@@ -2,30 +2,30 @@
 
 return array(
 	'yt_videos' => array(
-		'embed_videos' => 'Videoları makalelere yerleştir',
+		'embed_videos' => 'Videoları makalelere göm',
 		'autosize' => 'Oynatıcıyı otomatik boyutlandır',
-		'height' => 'Oynatıcı yükseklik',
-		'width' => 'Oynatıcı genişlik',
-		'show_content' => 'Yayın içeriğini görüntüle',
-		'download_channel_icons' => 'Automatically use the channels’ icons',
-		'fetch_channel_icons' => 'Fetch icons of all channels',
-		'reset_channel_icons' => 'Reset icons of all channels',
-		'fetching_icons' => 'Fetching icons',
-		'finished_fetching_icons' => 'Finished fetching icons.',
-		'use_nocookie' => 'Çerezsiz olan "www.youtube-nocookie.com" alan adını kullanın',
+		'height' => 'Oynatıcı yüksekliği',
+		'width' => 'Oynatıcı genişliği',
+		'show_content' => 'Akış içeriğini göster',
+		'download_channel_icons' => 'Kanal simgelerini otomatik kullan',
+		'fetch_channel_icons' => 'Tüm kanalların simgelerini getir',
+		'reset_channel_icons' => 'Tüm kanalların simgelerini sıfırla',
+		'fetching_icons' => 'Simgeler getiriliyor',
+		'finished_fetching_icons' => 'Simgeleri getirme tamamlandı.',
+		'use_nocookie' => 'Çerezsiz www.youtube-nocookie.com alan adını kullan',
 		'click_to_play' => 'Oynatıcıyı yalnızca video küçük resmine tıklandığında yükle',
-		'play' => 'Play: %s', // TODO
-		'watch_on_youtube' => 'Watch on YouTube', // TODO
-		'referrer_prompt' => 'YouTube only plays embedded videos when it can see the address of this FreshRSS. Allow %s to see it?', // TODO
-		'referrer_prompt_help' => 'This adds it to the “Sites allowed to see your server address” of the privacy settings. Otherwise, the videos open on YouTube.', // TODO
-		'referrer_yes' => 'Yes, allow it', // TODO
-		'referrer_no' => 'No, watch the videos on YouTube', // TODO
-		'referrer_not_allowed_anonymous' => 'YouTube only plays embedded videos when it can see the address of this FreshRSS, which is not allowed here.', // TODO
-		'referrer_prompt_setting' => 'Ask in the articles whether to allow YouTube to see the address of FreshRSS, when it is not allowed (otherwise, the videos open on YouTube)', // TODO
-		'referrer_allowed' => '%s can see the address of your server, which YouTube needs to play embedded videos:', // TODO
-		'referrer_not_allowed' => '%s cannot see the address of your server, which YouTube needs to play embedded videos:', // TODO
-		'privacy_settings' => 'Sites allowed to see your server address (privacy settings)', // TODO
-		'use_nocookie_help' => 'YouTube still needs to see the address of FreshRSS to play videos, so www.youtube-nocookie.com must be in the sites allowed to see it, instead of www.youtube.com.', // TODO
-		'click_to_play_help' => 'Until then, only the thumbnail is loaded, from YouTube’s image server i.ytimg.com (unless the Image Proxy extension loads it through a proxy).', // TODO
+		'play' => 'Oynat: %s',
+		'watch_on_youtube' => 'YouTube\'da izle',
+		'referrer_prompt' => 'YouTube gömülü videoları yalnızca bu FreshRSS adresini görebildiğinde oynatır. %s adresinin bunu görmesine izin verilsin mi?',
+		'referrer_prompt_help' => 'Bu seçenek, gizlilik ayarlarındaki “Sunucu adresinizi görmesine izin verilen siteler” listesine ekler. Aksi hâlde videolar YouTube üzerinde açılır.',
+		'referrer_yes' => 'Evet, izin ver',
+		'referrer_no' => 'Hayır, videoları YouTube\'da izle',
+		'referrer_not_allowed_anonymous' => 'YouTube gömülü videoları yalnızca bu FreshRSS adresini görebildiğinde oynatır ve burada buna izin verilmiyor.',
+		'referrer_prompt_setting' => 'İzin verilmediğinde makalelerde YouTube\'un FreshRSS adresini görmesine izin verilip verilmeyeceğini sor (aksi hâlde videolar YouTube üzerinde açılır)',
+		'referrer_allowed' => '%s sunucu adresinizi görebiliyor; YouTube gömülü videoları oynatmak için buna ihtiyaç duyar:',
+		'referrer_not_allowed' => '%s sunucu adresinizi göremiyor; YouTube gömülü videoları oynatmak için buna ihtiyaç duyar:',
+		'privacy_settings' => 'Sunucu adresinizi görmesine izin verilen siteler (gizlilik ayarları)',
+		'use_nocookie_help' => 'YouTube videoları oynatmak için yine de FreshRSS adresini görmeye ihtiyaç duyar; bu nedenle izin verilen siteler listesinde www.youtube.com yerine www.youtube-nocookie.com yer almalıdır.',
+		'click_to_play_help' => 'O zamana kadar yalnızca YouTube görsel sunucusu i.ytimg.com üzerinden küçük resim yüklenir (Image Proxy eklentisi vekil sunucu üzerinden yüklemediği sürece).',
 	),
 );

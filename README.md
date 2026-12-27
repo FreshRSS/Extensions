@@ -34,6 +34,7 @@ Those extensions are in the current official extension repository, with automati
 * [Image Proxy](xExtension-ImageProxy/README.md): Proxy to avoid insecure content warnings or disappearing images
 * [Quick Collapse](xExtension-QuickCollapse/README.md): Quickly change from folded to unfolded articles
 * [LLM Classification](xExtension-LlmClassification): Tag incoming articles by calling an OpenAI-compatible LLM API
+* [Plain Text Diff](xExtension-PlainTextDiff/README.md): Show a git-like diff of the changes between successive versions of plain-text feeds
 * [Reading Time](xExtension-ReadingTime/README.md): Add a reading time estimation next to each article
 * [Share By Email](xExtension-ShareByEmail/README.md): Improve the sharing by email system
 * [Show Feed ID](xExtension-showFeedID/README.md): Show the ID of feed and category
@@ -263,7 +264,7 @@ There are some FreshRSS extensions out there, developed by community members.
 
 * [YouTube Duration](https://github.com/cevvalkoala/xExtension-YouTubeDuration): Add YouTube video duration or Shorts markers to new YouTube entry titles using the YouTube Data API, a local cache and configurable system-wide formatting.
 * [Save Audio](https://github.com/cevvalkoala/xExtension-SaveAudio): Add a download audio button to headline bars of the articles which contain an audio. Useful for downloading podcast episodes.
-* [Fetch and Summarize](https://github.com/cevvalkoala/xExtension-FetchAndSummarize): Add a button to headline bars of the articles to fetch the linked article and summarize it. If the article cannot be fetched, the extension summarizes the text in the feed item.
+* [Fetch and Summarize](https://github.com/cevvalkoala/xExtension-FetchAndSummarize): Automatically fetch and summarize new feed items in selected feeds. Also add a button to headline bars of the articles to manually add the linked article to the processing queue. If the article cannot be fetched, the extension summarizes the text in the feed item.
 
 ### By [@barrymieny](https://github.com/barrymieny)
 
@@ -285,6 +286,7 @@ There are some FreshRSS extensions out there, developed by community members.
 * [Hacker News Points](https://github.com/shcheglovnd/FreshRSS-xExtension-HackerNewsPoints): Follow the Hacker News stories that reach a number of points (500 by default), dated when they reach it rather than when they were posted, so that they don’t land below the stories already read; a feed can set its own minimum in its address.
 * [Hugging Face Papers](https://github.com/shcheglovnd/FreshRSS-xExtension-HuggingFacePapers): Follow Hugging Face’s Daily Papers with enough upvotes (50 by default), read from Hugging Face’s API, including the papers that reach the threshold days after their day; a feed can set its own threshold in its address.
 * [Instagram Profiles](https://github.com/shcheglovnd/FreshRSS-xExtension-InstagramProfiles): Follow public Instagram profiles without RSSHub, RSS-Bridge or an Instagram account, by reading each profile’s public embed: the latest posts with every photo of an album, and an alert when a story is up, or the stories themselves with an Instagram session cookie.
+* [Reddit Subreddits](https://github.com/shcheglovnd/FreshRSS-xExtension-RedditSubreddits): Follow subreddits again after Reddit switched its RSS feeds off in November 2026, by reading subreddit listings with a Reddit session (of an account made for it) in requests that Reddit takes for Firefox’s; posts keep the IDs, links and layout of Reddit’s RSS, so old `.rss` subscriptions carry on without duplicates.
 * [Site Rate Limits](https://github.com/shcheglovnd/FreshRSS-xExtension-SiteRateLimits): Refresh feeds within the rate limits of their sites, e.g. Reddit’s one request per minute: background refreshes wait for the next allowed request instead of failing with `429 Too Many Requests`, following per-site rules or the sites’ rate-limit headers (system extension).
 * [Telegram Channels](https://github.com/shcheglovnd/FreshRSS-xExtension-TelegramChannels): Follow public Telegram channels directly, without RSSHub or any other proxy, by reading each channel’s public web preview (`t.me/s/…`), including every photo of a post.
 * [X Profiles](https://github.com/shcheglovnd/FreshRSS-xExtension-XProfiles): Follow X (Twitter) profiles directly, without Nitter or an X account, by reading the latest posts from the page x.com shows logged-out visitors.
@@ -298,6 +300,20 @@ There are some FreshRSS extensions out there, developed by community members.
 
 * [Daily Digest](https://github.com/stdAri/xExtension-DailyDigest): Scheduled AI digests of new articles (combined or per category) via any OpenAI-compatible API, with numbered citations deep-linking into FreshRSS.
 * [Extension Shortcuts](https://github.com/stdAri/xExtension-ExtensionShortcuts): Lists every enabled extension that has a configuration page in the settings menu (sidebar and header gear menu), so its settings are one click away.
+
+### By [@konkere](https://github.com/konkere)
+
+* [Entity Exorcist](https://github.com/konkere/xExtension-EntityExorcist): Fix malformed HTML entities in article titles from selected RSS feeds.
+
+### By [@alteredpark](https://github.com/alteredpark)
+
+* [KumoFavicons](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoFavicons): Refreshes ageing feed icons after scheduled feed refreshes, a few at a time, so pages never wait for an icon download (system extension).
+* [KumoReader](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoReader): Drops YouTube Shorts, lists video chapters under the player, pauses videos you leave, adds a published-date column and aligns the star and read buttons, each with its own switch.
+* [KumoStash](https://github.com/alteredpark/Kumo/tree/main/freshrss/xExtension-KumoStash): Sends starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, category destinations, filters, a retry queue, optional star removal and a *Share* button.
+
+### By [@agentoprimus](https://github.com/agentoprimus)
+
+* [Save Article](https://github.com/agentoprimus/freshrss-save-article): Save any web page by its URL, even if you do not subscribe to its site: the readable text is stored as a normal article in a “Saved articles” feed.
 
 ### By [@niltavi](https://github.com/niltavi)
 

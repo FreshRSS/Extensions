@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 final class FreshExtension_shareByEmail_Controller extends Minz_ActionController {
-	public ?Minz_Extension $extension;
+	public ?Minz_Extension $extension = null;
 
 	/**
 	 * @var ShareByEmail\Models\View

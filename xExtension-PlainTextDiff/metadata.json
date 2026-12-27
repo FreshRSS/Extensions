@@ -1,0 +1,9 @@
+{
+	"name": "Plain Text Diff",
+	"author": "Alkarex",
+	"description": "Alternative diff algorithm, providing a git-like marking of the changes between successive versions of plain-text feeds.",
+	"version": "0.1",
+	"compatibility": "1.31.1",
+	"entrypoint": "PlainTextDiff",
+	"type": "user"
+}

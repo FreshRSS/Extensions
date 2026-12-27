@@ -2,6 +2,6 @@
 
 return [
 	'js' => [
-		'toggle_collapse' => 'Daraltmayı değiştir',
+		'toggle_collapse' => 'Daralt / Genişlet',
 	],
 ];
