@@ -6,7 +6,7 @@ on:
     tags: [ '*' ]
 
   # The push of the updated extensions.json does not trigger other workflows.
-  # Only the main branch is checked out, never the code of a PR.
+  # Only the main branch is pushed, never the code of a PR.
   workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [ Generate extension list ]
     types: [ completed ]
@@ -24,16 +24,13 @@ jobs:
     name: mirror-framagit
     if: github.repository_owner == 'FreshRSS'
     # https://github.com/actions/runner-images
-    runs-on: ubuntu-26.04
-    timeout-minutes: 20
-    permissions:
-      contents: read
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
     steps:
-      - name: Git checkout source code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # The push needs all commits since the last one on the mirror
-          persist-credentials: false
+      - name: Git clone without working tree
+        # The push needs all commits since the last one on the mirror.
+        # Blobs are fetched on demand. Trees are needed to push a range of commits.
+        run: git clone --bare --filter=blob:none "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" mirror.git
 
       - name: Push to https://framagit.org/${{ github.repository }}
         env:
@@ -43,5 +40,5 @@ jobs:
           mkdir -p -m 700 ~/.ssh
           (umask 077 && printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/framagit)
           printf '%s\n' "$HOST_KEY" >> ~/.ssh/known_hosts
-          export GIT_SSH_COMMAND='ssh -i ~/.ssh/framagit -o IdentitiesOnly=yes'
-          git push "git@framagit.org:$GITHUB_REPOSITORY.git" "$GITHUB_REF" # Only the branch or tag which started this run
+          export GIT_SSH_COMMAND='ssh -i ~/.ssh/framagit -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes'
+          git --git-dir=mirror.git push "git@framagit.org:$GITHUB_REPOSITORY.git" "$GITHUB_REF" # Only the branch or tag which started this run
