@@ -314,3 +314,7 @@ There are some FreshRSS extensions out there, developed by community members.
 ### By [@agentoprimus](https://github.com/agentoprimus)
 
 * [Save Article](https://github.com/agentoprimus/freshrss-save-article): Save any web page by its URL, even if you do not subscribe to its site: the readable text is stored as a normal article in a “Saved articles” feed.
+
+### By [@Farid18baku](https://github.com/Farid18baku)
+
+* [SupaBird](https://github.com/Farid18baku/supabird-mcp/tree/main/plugins/freshrss/xExtension-SupaBird): Save an article as a social media post draft in [SupaBird](https://supabird.io) (paid app with a free trial).
