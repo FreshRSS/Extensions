@@ -29,6 +29,7 @@ Those extensions are in the current official extension repository, with automati
 
 > 🙋 Help welcome to maintain those extensions.
 
+* [AssetFeed Classifier](xExtension-AssetFeedClassifier/README.md): Tag finance articles with direction and flag promotional content
 * [Colorful List](xExtension-ColorfulList/README.md): Colorful entry title based on RSS source
 * [Form Captcha](xExtension-Captcha/README.md): Protect register/login forms with captcha
 * [Image Proxy](xExtension-ImageProxy/README.md): Proxy to avoid insecure content warnings or disappearing images
