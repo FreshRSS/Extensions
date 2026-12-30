@@ -17,7 +17,7 @@
             "name": "Af_Readability",
             "author": "niehztog",
             "description": "Try to inline article content using Readability",
-            "version": "0.8",
+            "version": "0.9.1",
             "entrypoint": "Af_Readability",
             "type": "user",
             "compatibility": "1.29.0",
@@ -329,18 +329,6 @@
             "phpstan_errors": 0
         },
         {
-            "name": "GReader Redate",
-            "author": "Julien Avérous",
-            "description": "Use published date instead of fetching date.",
-            "version": "1.3",
-            "entrypoint": "GReaderRedate",
-            "type": "user",
-            "url": "https://codeberg.org/javerous/freshrss-greader-redate",
-            "method": "git",
-            "directory": "xExtension-GReaderRedate",
-            "phpstan_errors": 0
-        },
-        {
             "name": "Google News Top Stories",
             "author": "shcheglovnd",
             "description": "The top stories of Google News, each one entry however often Google changes its lead article, dated when it enters the top N, with how long it stays and its best rank. Subscribe to https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en, or e.g. …&top=5&min_hours=1.",
@@ -500,8 +488,8 @@
         {
             "name": "KumoFavicons",
             "author": "alteredpark",
-            "description": "Refreshes ageing feed icons in the background after scheduled feed refreshes, so pages never wait for an icon download.",
-            "version": "1.0.0",
+            "description": "Finds a good icon for each feed (the feed's own image, YouTube channel pictures, website icons and more) and keeps every feed icon fresh in the background.",
+            "version": "2.0.0",
             "entrypoint": "KumoFavicons",
             "type": "system",
             "compatibility": "1.31.0",
@@ -513,8 +501,8 @@
         {
             "name": "KumoReader",
             "author": "alteredpark",
-            "description": "Reading tweaks, each switched on separately: drop YouTube Shorts, list video chapters, pause videos you leave, a published-date column, and aligned star and read buttons.",
-            "version": "1.0.0",
+            "description": "Reading tweaks, each switched on separately: a YouTube video player with chapters, no Shorts, subscribe from any YouTube link, a published-date column in your format, reading time, clickable links, one-button toolbar toggles and more.",
+            "version": "1.2.0",
             "entrypoint": "KumoReader",
             "type": "user",
             "compatibility": "1.31.0",
@@ -526,8 +514,8 @@
         {
             "name": "KumoStash",
             "author": "alteredpark",
-            "description": "Send starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, filters, a retry queue and a Share button.",
-            "version": "1.0.0",
+            "description": "Send starred articles to Karakeep, Linkwarden, Linkding, Readeck, Wallabag or a webhook, with tags, filters, a retry queue and a Share button.",
+            "version": "1.2.0",
             "entrypoint": "KumoStash",
             "type": "user",
             "compatibility": "1.31.0",
@@ -540,7 +528,7 @@
             "name": "KumoVision",
             "author": "alteredpark",
             "description": "A calm near-black blue theme with a compact sidebar and article list. Dark or light to match your device when automatic dark mode is on; otherwise light. Inspired by Gravity by Frank Yonnetti.",
-            "version": "1.0.0",
+            "version": "1.2.0",
             "url": "https://github.com/alteredpark/Kumo",
             "method": "git",
             "directory": "KumoVision",
@@ -881,18 +869,6 @@
             "entrypoint": "ShareToLinkwarden",
             "type": "user",
             "url": "https://github.com/daften/xExtension-ShareToLinkwarden",
-            "method": "git",
-            "directory": ".",
-            "phpstan_errors": 0
-        },
-        {
-            "name": "Show entry URL",
-            "author": "Strubbl",
-            "description": "Shows the URL of the currently displayed entry right before its content.",
-            "version": "1.1",
-            "entrypoint": "ShowURL",
-            "type": "user",
-            "url": "https://codeberg.org/strubbl/xExtension-ShowURL",
             "method": "git",
             "directory": ".",
             "phpstan_errors": 0
