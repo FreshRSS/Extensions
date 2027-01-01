@@ -314,3 +314,7 @@ There are some FreshRSS extensions out there, developed by community members.
 ### By [@agentoprimus](https://github.com/agentoprimus)
 
 * [Save Article](https://github.com/agentoprimus/freshrss-save-article): Save any web page by its URL, even if you do not subscribe to its site: the readable text is stored as a normal article in a “Saved articles” feed.
+
+### By [@cmuench](https://github.com/cmuench)
+
+* [FreshRSS MCP Server](https://github.com/muench-dev/freshrss-mcp-server): Gives Model Context Protocol (MCP) clients read-only access to categories, feeds and articles, with filters for unread and starred articles.
