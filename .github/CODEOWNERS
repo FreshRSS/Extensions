@@ -1,0 +1,37 @@
+# The owners of the extensions and of the tooling, and the regular translators of each language. Two kinds of lines:
+# * GitHub's own lines `<pattern> @login…`, for the owners with write access of a whole extension or of the tooling: GitHub requests them for every change.
+# * Comments for GitHub, read by `.github/workflows/codeowners.yml`, which requests a review from them, or mentions them when GitHub refuses it (without write access):
+#   `#extension <directory> @login…`: the other owners of an extension, for every change of it;
+#   `#i18n <language> @login…`: the translators, when a pull request gives their language a translated text (not for new `// TODO` keys).
+# To volunteer, or to be removed, open a pull request changing this file.
+
+# Tooling of the repository: the maintainers who merge the pull requests here (not all of them: a review is requested from every owner listed).
+/.github/ @Alkarex @Frenzie @Inverle
+/generate.php @Alkarex @Frenzie @Inverle
+/repositories.json @Alkarex @Frenzie @Inverle
+
+# Extensions: their authors (`metadata.json`) and regular contributors (at least 3 pull requests changing the extension), active in the past 2 years
+# (always for the authors who are maintainers). With write access: GitHub's lines; the others: `#extension` lines.
+/xExtension-Captcha/ @Inverle
+#extension xExtension-GridView @mstroe
+/xExtension-ImageProxy/ @Frenzie
+#extension xExtension-ImageProxy @NopeCharon
+/xExtension-LlmClassification/ @Alkarex
+/xExtension-QuickCollapse/ @marienfressinaud
+#extension xExtension-ReadingTime @hkcomori
+/xExtension-ShareByEmail/ @marienfressinaud
+#extension xExtension-ShareByEmail @JamBalaya56562
+/xExtension-showFeedID/ @math-GH @Inverle
+/xExtension-StickyFeeds/ @marienfressinaud
+/xExtension-TitleWrap/ @Frenzie
+/xExtension-UnsafeAutologin/ @Inverle
+/xExtension-YouTube/ @Inverle
+#extension xExtension-YouTube @NopeCharon
+
+# Translations: the regular translators of each language, here or in FreshRSS (at least 3 pull requests changing that language alone, the last one in the past 2 years).
+#i18n de @math-GH
+#i18n fr @Alkarex
+#i18n ja @hkcomori
+#i18n nl @Frenzie
+#i18n pl @Inverle
+#i18n tr @utkutibet @ramazansancar
