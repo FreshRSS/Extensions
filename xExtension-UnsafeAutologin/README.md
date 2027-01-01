@@ -8,6 +8,8 @@ The login links are not protected by the Form Captcha extension.
 
 ## Changelog
 
+* 1.0.4 [2026-12-08]
+	* Compatibility with the session cookie names specific to each instance of FreshRSS 1.31.1
 * 1.0.3 [2026-12-06]
 	* Refuse disabled users, like the login form of FreshRSS
 	* Log failed logins with the IP address in the log of FreshRSS and answer them with HTTP 403, like the login form of FreshRSS (e.g. for fail2ban)
