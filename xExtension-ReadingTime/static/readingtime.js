@@ -57,9 +57,19 @@
 			return /^https?:\/\/(?:(?:(?:www|m|music)\.)?youtube\.com\/(?:watch\?|shorts\/|live\/)|youtu\.be\/)/i.test(link);
 		},
 
+		// The text of the article itself (not the header, not the bottom line)
+		content_text: function content_text(flux) {
+			const content = flux.querySelector('.flux_content .content');
+			const template = content.querySelector('template.text_template');
+			if (template === null || typeof window.article_content_fragment !== 'function') {
+				return content.textContent;
+			}
+			// Newer versions of FreshRSS keep the content of a collapsed article in a <template> until it is opened
+			return content.textContent + ' ' + window.article_content_fragment(template).textContent;
+		},
+
 		flux_words_count: function flux_words_count(flux) {
-			// get textContent, from the article itself (not the header, not the bottom line):
-			reading_time.textContent = flux.querySelector('.flux_content .content').textContent;
+			reading_time.textContent = reading_time.content_text(flux);
 
 			// count the sequences of non-white-space characters, as words can be separated by any white-space (e.g. new lines, tabs)
 			return (reading_time.textContent.match(/\S+/g) || []).length;
@@ -68,8 +78,7 @@
 		flux_letters_count: function flux_letters_count(flux, language) {
 			const segmenter = new Intl.Segmenter(language, { granularity: 'grapheme' });
 
-			// get textContent, from the article itself (not the header, not the bottom line):
-			reading_time.textContent = flux.querySelector('.flux_content .content').textContent;
+			reading_time.textContent = reading_time.content_text(flux);
 
 			// clean the text by removing excessive whitespace
 			reading_time.textContent = reading_time.textContent.replace(/\s/gi, ''); // exclude white-space

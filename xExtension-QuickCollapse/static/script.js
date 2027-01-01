@@ -1,11 +1,18 @@
-/* globals context, loadLazyImages */
+/* globals context */
 
 (function () {
-	function loadLazyImagesIfExpanded() {
+	function loadContentIfExpanded() {
 		const streamElem = document.getElementById('stream');
-		// Articles collapsed by default are rendered with lazy-loaded media, which must be loaded once expanded
-		if (context.does_lazyload && !streamElem.classList.contains('hide_posts')) {
-			loadLazyImages(streamElem);
+		if (streamElem.classList.contains('hide_posts')) {
+			return;
+		}
+		// Newer versions of FreshRSS keep the content of collapsed articles in a <template> until they are opened
+		if (typeof window.show_article_content === 'function') {
+			streamElem.querySelectorAll(':scope > .flux').forEach(flux => window.show_article_content(flux));
+		}
+		// Older versions of FreshRSS render collapsed articles with lazy-loaded media, which must be loaded once expanded
+		if (context.does_lazyload && typeof window.loadLazyImages === 'function') {
+			window.loadLazyImages(streamElem);
 		}
 	}
 
@@ -20,9 +27,13 @@
 		} else {
 			streamElem.classList.add('hide_posts');
 			toggleElem.classList.add('collapsed');
+			// Put the content of the collapsed articles back into their <template> (newer versions of FreshRSS)
+			if (typeof window.hide_article_content === 'function') {
+				streamElem.querySelectorAll(':scope > .flux').forEach(flux => window.hide_article_content(flux));
+			}
 		}
 
-		loadLazyImagesIfExpanded();
+		loadContentIfExpanded();
 	}
 
 	function syncWithContext() {
@@ -53,8 +64,8 @@
 	toggleElem.classList.add('btn');
 	toggleElem.addEventListener('click', toggleCollapse);
 
-	// articles loaded afterwards (e.g. when scrolling down) are rendered with lazy-loaded media as well
-	document.body.addEventListener('freshrss:load-more', loadLazyImagesIfExpanded);
+	// articles loaded afterwards (e.g. when scrolling down) are rendered collapsed as well
+	document.body.addEventListener('freshrss:load-more', loadContentIfExpanded);
 
 	// replace the "order" button by a stick containing the order and the
 	// collapse buttons
