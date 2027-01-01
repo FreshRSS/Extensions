@@ -214,4 +214,7 @@
 }, {
 	"url": "https://github.com/agentoprimus/freshrss-save-article",
 	"type": "git"
+}, {
+	"url": "https://github.com/niltavi/niltavi-freshrss-theme",
+	"type": "git"
 }]
