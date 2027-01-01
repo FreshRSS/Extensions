@@ -38,10 +38,10 @@
 		"markdownlint-cli2": "^0.25.0",
 		"neostandard": "^0.14.1",
 		"rtlcss": "^4.4.0",
-		"stylelint": "^18.1.0",
+		"stylelint": "^18.3.0",
 		"stylelint-config-recommended": "^19.1.0",
 		"stylelint-order": "^9.0.0",
-		"@stylistic/stylelint-plugin": "^6.0.1"
+		"@stylistic/stylelint-plugin": "^6.1.1"
 	},
 	"rtlcssConfig": {}
 }
