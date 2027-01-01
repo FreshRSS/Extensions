@@ -214,4 +214,7 @@
 }, {
 	"url": "https://github.com/agentoprimus/freshrss-save-article",
 	"type": "git"
+}, {
+	"url": "https://github.com/muench-dev/freshrss-rest-api",
+	"type": "git"
 }]
