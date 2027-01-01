@@ -540,7 +540,7 @@
             "name": "KumoVision",
             "author": "alteredpark",
             "description": "A calm near-black blue theme with a compact sidebar and article list. Dark or light to match your device when automatic dark mode is on; otherwise light. Inspired by Gravity by Frank Yonnetti.",
-            "version": "1.2.0",
+            "version": "1.2.1",
             "url": "https://github.com/alteredpark/Kumo",
             "method": "git",
             "directory": "KumoVision",
