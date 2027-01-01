@@ -314,3 +314,7 @@ There are some FreshRSS extensions out there, developed by community members.
 ### By [@agentoprimus](https://github.com/agentoprimus)
 
 * [Save Article](https://github.com/agentoprimus/freshrss-save-article): Save any web page by its URL, even if you do not subscribe to its site: the readable text is stored as a normal article in a “Saved articles” feed.
+
+### By [@mbrami76](https://github.com/mbrami76)
+
+* [Share to GoToSocial](https://github.com/mbrami76/xExtension-ShareToGoToSocial): Adds a share button to every article that opens an editable preview and posts the status to your GoToSocial instance, using FreshRSS's own HTTP client.
