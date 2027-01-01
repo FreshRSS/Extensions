@@ -314,3 +314,7 @@ There are some FreshRSS extensions out there, developed by community members.
 ### By [@agentoprimus](https://github.com/agentoprimus)
 
 * [Save Article](https://github.com/agentoprimus/freshrss-save-article): Save any web page by its URL, even if you do not subscribe to its site: the readable text is stored as a normal article in a “Saved articles” feed.
+
+### By [@cmuench](https://github.com/cmuench)
+
+* [REST API](https://github.com/muench-dev/freshrss-rest-api): Read articles, mark them as read or starred, and manage subscriptions over HTTPS using a FreshRSS API password (system extension).
