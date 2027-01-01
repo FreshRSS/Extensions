@@ -314,3 +314,7 @@ There are some FreshRSS extensions out there, developed by community members.
 ### By [@agentoprimus](https://github.com/agentoprimus)
 
 * [Save Article](https://github.com/agentoprimus/freshrss-save-article): Save any web page by its URL, even if you do not subscribe to its site: the readable text is stored as a normal article in a “Saved articles” feed.
+
+### By [@automatio-co](https://github.com/automatio-co), [Web](https://automatio.ai/)
+
+* [Automatio](https://github.com/automatio-co/xExtension-Automatio): Ask an AI agent about the article you are reading: it searches the web and reads pages, for example to check the claims of the article, and its answer with links appears below the text (needs an automatio.ai account, free to start).
