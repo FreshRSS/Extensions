@@ -560,6 +560,19 @@
             "phpstan_errors": 0
         },
         {
+            "name": "LLM Jobs",
+            "author": "FreshRSS LLM Jobs",
+            "description": "Job-based LLM evaluation of RSS articles with webhook delivery",
+            "version": "0.1.0",
+            "entrypoint": "LlmJobs",
+            "type": "user",
+            "compatibility": "1.29",
+            "url": "https://github.com/coding4it/frss-llmjobs",
+            "method": "git",
+            "directory": "xExtension-LlmJobs",
+            "phpstan_errors": 0
+        },
+        {
             "name": "LaTeX support",
             "author": "Alexis Degrugillier",
             "description": "Add support for LaTeX notation rendering",
